@@ -3,242 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冬の旅 · ญี่ปุ่นหน้าหนาว 13–21 ก.พ. 2027</title>
-<meta name="description" content="แผนทริปญี่ปุ่นหน้าหนาว 13–21 กุมภาพันธ์ 2027 เล่าเป็นบทตามเส้นทางบนแผนที่ พร้อมป้ายสถานะ ยืนยันแล้ว/ยังไม่แน่นอน/ต้องจอง/ยังไม่ตรวจสอบ">
+<title>Japan 2027 · คู่มือเดินทาง 13–21 ก.พ.</title>
+<meta name="description" content="คู่มือเดินทางญี่ปุ่น 13–21 ก.พ. 2027 ดูว่าตอนนี้ทำอะไร ถัดไปไปไหน พร้อมแผนที่ ใช้ออฟไลน์ได้">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14181f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+JP:wght@500;900&family=Noto+Serif+Thai:wght@500;800&display=swap">
+<meta name="theme-color" content="#f4efe6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#d14">ข้ามไปแผนวันแรก</a>
-
-<header class="hero" id="top">
-  <img src="img/hero.jpg" alt="ภูเขาไฟฟูจิมีหิมะปกคลุมเหนือทะเลสาบคาวากุจิโกะ ท้องฟ้าเมฆมาก" fetchpriority="high" decoding="async">
-  <div class="hero-top">
-    <span class="mark">JAPAN 2027<br><small>13–21.02</small></span>
-    <span class="seal" aria-hidden="true">冬</span>
-  </div>
-  <div class="hero-in">
-    <p class="kicker">冬の旅 · Winter journey · ฉบับร่าง</p>
-    <h1>ญี่ปุ่น<br>หน้าหนาว</h1>
-    <p class="route-line" lang="en">Narita — Tokyo — Kawaguchiko — Yuzawa — Maihama — Shibuya — Odaiba — Narita</p>
-    <div class="count" role="timer" aria-label="นับถอยหลังถึงเที่ยวบินขาไป">
-      <div><b id="cd">–</b><span>วัน</span></div><div><b id="ch">–</b><span>ชม.</span></div><div><b id="cm">–</b><span>นาที</span></div><div><b id="cs">–</b><span>วิ</span></div>
+<a class="skip" href="#view">ข้ามไปเนื้อหา</a>
+<header class="top" id="top">
+  <div class="top-r1">
+    <a class="brand" href="#/" aria-label="หน้าภาพรวม"><b>JAPAN</b> 2027</a>
+    <span class="chip" id="net" role="status">กำลังตรวจ</span>
+    <div class="seg" role="group" aria-label="โหมดการแสดงผล">
+      <button id="mPlan" aria-pressed="true">วางแผน</button>
+      <button id="mTrip" aria-pressed="false">เดินทาง</button>
     </div>
-    <p class="count-cap">ถึงเที่ยวบิน ZG052 · 13 ก.พ. 2027 23:45 (เวลาไทย)</p>
-    <p class="alert" id="disneyAlert"></p>
   </div>
-  <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_20170206.jpg" rel="noopener" target="_blank">Suicasmo · CC BY-SA 4.0</a></p>
-  <a class="scrollcue" href="#facts" aria-label="เลื่อนลง"><span></span></a>
+  <nav class="tabs" id="tabs" aria-label="เมนู"></nav>
 </header>
-
-<section class="facts" id="facts">
-  <div class="wrap">
-    <h2 class="sec">ที่ยืนยันแล้ว <small lang="en">Confirmed</small></h2>
-    <dl class="fl">
-      <div><dt>ขาไป</dt><dd><b>ZG052</b> กรุงเทพฯ → นาริตะ · 13 ก.พ. 23:45 → 14 ก.พ. 07:30</dd></div>
-      <div><dt>ขากลับ</dt><dd><b>ZG051</b> นาริตะ → กรุงเทพฯ · 21 ก.พ. 17:00 → 22:15</dd></div>
-      <div><dt>14–15 ก.พ.</dt><dd>Okachimachi Urban Hotel · Chiyoda, โตเกียว</dd></div>
-      <div><dt>15–16 ก.พ.</dt><dd>The Noborisaka Hotel · คาวากุจิโกะ (ห้องวิวฟูจิ)</dd></div>
-      <div><dt>16–21 ก.พ.</dt><dd>Tokyo Ueno New Izu Hotel · Higashi-Ueno</dd></div>
-    </dl>
-    <h2 class="sec sm">วิธีอ่านป้าย <small lang="en">Legend</small></h2>
-    <p class="legend">
-      <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span>
-      <span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span></span>
-      <span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span>
-      <span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span></span>
-    </p>
-    <p class="fine">ฉบับร่าง ราคาและเวลาเป็นค่าประมาณ ไม่มีเลขจองหรือข้อมูลส่วนตัวบนหน้านี้</p>
-  </div>
-</section>
-
-<nav class="dnav" aria-label="เลือกวัน">
-  <a href="#d14">14</a><a href="#d15">15</a><a href="#d16">16</a><a href="#d17">17</a><a href="#d18">18</a><a href="#d19">19</a><a href="#d20">20</a><a href="#d21">21</a><a href="#quest">จอง</a>
-</nav>
-
-<main id="story">
-
-<section class="chapter" id="d14" data-i="0" aria-labelledby="h14">
-  <header class="ch-hero">
-    <img src="img/towerday.jpg" alt="โตเกียวทาวเวอร์สีแดงขาวและหลังคาวัด Zojoji กลางเมือง" width="1000" height="666" style="object-position:50% 45%" fetchpriority=high decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">14</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · อาทิตย์ · Day 1/8</p>
-      <h2 id="h14">ถึงญี่ปุ่น คืนวาเลนไทน์</h2>
-      <p class="en" lang="en">Arrival, street food and a tower at dusk</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Zojoji_temple_(7475558188).jpg" rel="noopener" target="_blank">KimonBerlin · CC BY-SA 2.0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">ลงเครื่อง 07:30 โดยไม่ได้นอน เช็กอินได้ 15:00 จึงเดินเบา ๆ ก่อน ขึ้นเขา ลงเมือง กินของริมทาง แล้วปิดวันด้วยไฟเมือง</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Okachimachi Urban Hotel · เดิน ~3 นาทีจาก Suehirocho, ~5 นาทีจาก JR Okachimachi <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop"><time>07:30</time><div class="sb"><h3>ถึงนาริตะ · Narita</h3><p>ZG052 จากกรุงเทพฯ ออก 13 ก.พ. 23:45 ถึงนาริตะ 14 ก.พ. 07:30</p><div class="meta"><span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop is-book"><time>เช้า</time><div class="sb"><h3>Skyliner → Keisei Ueno</h3><p>ใช้เวลา ~36–41 นาที ราว ¥2,470–2,580 แล้วฝากกระเป๋า (ถามโรงแรม สำรองล็อกเกอร์ Keisei/JR Ueno)</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เวลาโดยประมาณ</i></span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span> <i>· ถามโรงแรมเรื่องฝากกระเป๋า</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Keisei%20Ueno%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>11:00–13:30</time><div class="sb"><h3>อาซากุสะ · Nakamise street food</h3><p>นั่งสาย Ginza เดินกินของริมทาง ถ่ายรูปประตู Senso-ji แค่พอ ไม่เข้าวัด</p><p class="eat"><span>กิน · Eat</span> Asakusa Menchi (เมนจิคัตสึ ~¥300) · Kagetsudo เมลอนปัง · Unagi Irokawa 11:30–14:00</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เวลาร้าน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Senso-ji%20Asakusa" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline"><img src="img/asakusa.jpg" alt="ประตู Kaminarimon และโคมแดงยักษ์ที่อาซากุสะ" width="1000" height="750" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Kaminarimon gate, Asakusa — Photo: <a href="https://commons.wikimedia.org/wiki/File:Quiet_Nakamise_Asakusa_at_new-coronavirus.jpg" rel="noopener" target="_blank">番記者 · CC BY-SA 4.0</a></figcaption></figure></li><li class="stop"><time>15:00</time><div class="sb"><h3>เช็กอิน · พักสั้น ๆ</h3><p>เช็กอิน Okachimachi Urban Hotel แล้วพักก่อนออกตอนเย็น</p><div class="meta"><span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Okachimachi%20Urban%20Hotel%20Tokyo" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>~16:45</time><div class="sb"><h3>Tokyo Tower ถ่ายรูปฟรี · Zojoji เป็นกรอบ</h3><p>Akabanebashi 5 นาที หรือ Onarimon 6 นาที ถ่ายภาพภายนอกตอนพระอาทิตย์ตก (~17:10) ถ่ายรูปอย่างเดียว ไม่เข้าวัด ไม่ขึ้นดาดฟ้าเสียเงิน</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน · ฟรี</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลาตกโดยประมาณ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tokyo%20Tower" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline portrait"><img src="img/tower.jpg" alt="โตเกียวทาวเวอร์สว่างยามค่ำคืนมองผ่านบริเวณวัด Zojoji" width="900" height="1200" style="object-position:50% 22%" loading="lazy" decoding="async"><figcaption>Tokyo Tower at night from Zojoji grounds — Photo: <a href="https://commons.wikimedia.org/wiki/File:New_Year_2009_at_Zojoji_25.jpg" rel="noopener" target="_blank">Syced · CC0</a></figcaption></figure></li><li class="stop is-book"><time>ค่ำ</time><div class="sb"><h3>ดินเนอร์วาเลนไทน์</h3><p>แนะนำ Kakoiya (โรบาตะ ~¥6,000 ใกล้ทางออกใต้ Marunouchi), Kitamaru (อาหารทะเล/สาเก) หรือ Uomaru Honten ใต้ราง ตัวเลือกหรู: Tower View Terrace (Prince Hotel), Terrace Dining TANGO, Tofuya Ukai</p><p class="eat"><span>กิน · Eat</span> Kakoiya · Kitamaru · Uomaru Honten</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคาโดยประมาณ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kakoiya%20Marunouchi" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>21:00–22:30</time><div class="sb"><h3>ไฟประดับ Marunouchi Naka-dori</h3><p>ไฟประดับถึง 14 ก.พ. 2027 เวลา 16:00–23:00 งานธีมแฮร์รี่ พอตเตอร์ จบไปแล้วเมื่อ 25 ธ.ค.</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ช่วงไฟปี 2027</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Marunouchi%20Naka-dori" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d15" data-i="1" aria-labelledby="h15">
-  <header class="ch-hero">
-    <img src="img/kawaguchi.jpg" alt="เงาสะท้อนภูเขาไฟฟูจิบนผิวน้ำทะเลสาบคาวากุจิโกะ" width="1100" height="733" style="object-position:50% 55%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">15</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · จันทร์ · Day 2/8</p>
-      <h2 id="h15">ไปคาวากุจิโกะ ปั่นรอบทะเลสาบ</h2>
-      <p class="en" lang="en">Kawaguchiko by train, lakeside by bike</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko_&amp;_Fuji,_Japan_(48852139947).jpg" rel="noopener" target="_blank">dconvertini · CC BY-SA 2.0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">วันเปลี่ยนฉาก: จากโตเกียวขึ้นรถไฟไปทะเลสาบ กินโฮโตว ปั่นจักรยานรับลม และพักโรงแรมวิวภูเขาไฟฟูจิ</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> The Noborisaka Hotel, Kawaguchiko · ห้องวิวฟูจิ เดิน ~19–23 นาทีจากสถานี หรือรถ ~5 นาที <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop is-book"><time>เช้า</time><div class="sb"><h3>Okachimachi → Shinjuku → Fuji Excursion</h3><p>ไป Kawaguchiko ค่าที่นั่งจอง ~¥4,200 (นั่งเฉพาะที่จอง) เวลารถยังไม่ยืนยัน</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span> <i>· เปิดจอง ~15 ม.ค. 10:00 JST</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลา/ราคา</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>11:00–</time><div class="sb"><h3>มื้อกลางวัน: โฮโตว</h3><p>Hoto Fudo สาขาหน้าสถานี (11:00–19:00) หรือ Hoto Kura Hosei เดิน ~19 นาที เปิด 11:00–21:00 มีหน้าต่างวิวฟูจิ โฮโตวหมู ~¥1,700</p><p class="eat"><span>กิน · Eat</span> Hoto Fudo · Hoto Kura Hosei</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลา/ราคา</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Hoto%20Fudo%20Kawaguchiko" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>บ่าย</time><div class="sb"><h3>ปั่นจักรยานรอบทะเลสาบ</h3><p>ร้านเช่าห่างสถานี ~2 นาที ~¥2,500/วัน แนะนำ e-bike รอบทะเลสาบ ~19 กม.</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคาโดยประมาณ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20bicycle%20rental" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>ก่อนมืด</time><div class="sb"><h3>สะพาน Ohashi · Ubuyagasaki</h3><p>ทางเดินสะพาน Kawaguchiko Ohashi และจุดเงาสะท้อน Ubuyagasaki กลับโรงแรมก่อนมืด มื้อเย็นยังไม่ได้ข้อสรุป ถามโรงแรม</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ฤดูหนาวมองเห็นหรือไม่</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ubuyagasaki%20Kawaguchiko" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>ทางเลือก</time><div class="sb"><h3>Chureito Pagoda และวิวฟูจิ</h3><p>ถ้าอากาศดีและยังมีเวลา แวะชมเจดีย์ Chureito ที่ Fujiyoshida ใกล้คาวากุจิโกะ ขึ้นกับสภาพอากาศ</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· ทางเลือก</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· การเดินทาง/เวลา</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Chureito%20Pagoda" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline"><img src="img/chureito.jpg" alt="เจดีย์ Chureito ยามพลบค่ำ มีฟูจิและแสงไฟเมืองเป็นฉากหลัง" width="1100" height="679" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Chureito Pagoda at dusk with Fuji — Photo: <a href="https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_park_morning_&amp;_evening_from_Flickr_8656223105_(cropped).jpg" rel="noopener" target="_blank">tzuyaya · CC BY 2.0</a></figcaption></figure></li></ol>
-    <aside class="note"><b>JR TOKYO Wide Pass</b> ¥16,000 ใช้ได้ 3 วันติดกัน แนะนำ 15–17 ก.พ. (คาวากุจิโกะ + GALA) ประหยัดราว ~¥5,600 (ประมาณการ) <span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span></span></aside>
-  </div>
-</section>
-
-<section class="chapter" id="d16" data-i="2" aria-labelledby="h16">
-  <header class="ch-hero">
-    <img src="img/omoide.jpg" alt="ซอยแคบ Omoide Yokocho ยามค่ำ ป้ายไฟสีเขียวและร้านยากิโทริ" width="1000" height="750" style="object-position:50% 50%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">16</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · อังคาร · Day 3/8</p>
-      <h2 id="h16">ฟูจิยามเช้า กลับมาชินจูกุ</h2>
-      <p class="en" lang="en">Fuji at first light, Shinjuku after dark</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Omoide_yokocho_2024_various_05.jpg" rel="noopener" target="_blank">Nesnad · CC BY 4.0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">ตื่นเช้าเพื่อภูเขาไฟที่ชัดที่สุด แล้วกลับเมืองมาจบวันด้วยวิวฟรีจากตึกสูงและยากิโทริในซอยเก่า</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Tokyo Ueno New Izu Hotel · ~3 นาทีรถไฟใต้ดิน Ueno, ~5–6 นาที JR Ueno <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop"><time>เช้ามาก</time><div class="sb"><h3>Oishi Park</h3><p>ฟูจิชัดที่สุดช่วงเช้า เมฆจะเริ่มตั้งตัวหลังเที่ยง ถ้าสภาพอากาศดีเลือกต่อ Chureito ได้</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Oishi%20Park%20Kawaguchiko" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop is-book"><time>ตัวอย่าง 15:39 → 17:45</time><div class="sb"><h3>กลับ Shinjuku</h3><p>ตัวอย่าง: Fuji Excursion 94 Kawaguchiko 15:39 → Shinjuku 17:45 (จากตารางเดือน ม.ค. 2026 ยังไม่ยืนยันปี 2027) ฝากกระเป๋าที่ล็อกเกอร์ Shinjuku</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span> <i>· จองที่นั่ง</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลา/ล็อกเกอร์</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shinjuku%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>เย็น</time><div class="sb"><h3>หอสังเกตการณ์ฟรี ศาลาว่าการนครโตเกียว</h3><p>ชมวิวเมืองจากหอสังเกตการณ์ของ Tokyo Metropolitan Government Building ที่ชินจูกุ เข้าชมฟรี แล้วเดินไป Omoide Yokocho</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน · ฟรี</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลาเปิด/วันปิด</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tokyo%20Metropolitan%20Government%20Building%20Observatory" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline portrait"><img src="img/tmg.jpg" alt="ตึกศาลาว่าการนครโตเกียวยามพลบค่ำ" width="760" height="1188" style="object-position:50% 30%" loading="lazy" decoding="async"><figcaption>Tokyo Metropolitan Government Building — Photo: <a href="https://commons.wikimedia.org/wiki/File:2024_Tokyo_Metropolitan_Government_Building_No.1.jpg" rel="noopener" target="_blank">Kakidai · CC BY-SA 4.0</a></figcaption></figure></li><li class="stop"><time>ค่ำ</time><div class="sb"><h3>Omoide Yokocho → Kabukicho</h3><p>เดินจากทางออกตะวันตก 2–3 นาทีเข้าซอยยากิโทริ เมนูมีรูปภาพ ~¥2,000–3,000 (ประมาณ) แล้วเดินต่อ Kabukicho 5–10 นาที และนั่ง JR Yamanote กลับ Ueno</p><p class="eat"><span>กิน · Eat</span> ยากิโทริในซอย Omoide Yokocho</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคาโดยประมาณ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Omoide%20Yokocho%20Shinjuku" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d17" data-i="3" aria-labelledby="h17">
-  <header class="ch-hero">
-    <img src="img/gala.jpg" alt="นักเล่นสกีบนลานหิมะ GALA Yuzawa มีทิวเขาเป็นฉากหลัง" width="1100" height="828" style="object-position:50% 55%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">17</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · พุธ · Day 4/8</p>
-      <h2 id="h17">วันหิมะที่ GALA Yuzawa</h2>
-      <p class="en" lang="en">A snow day by Shinkansen</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Gala-Yuzawa_(94209).jpg" rel="noopener" target="_blank">Syced · CC0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">ขึ้นชิงกันเซ็นขบวนแรกไปเล่นหิมะ แล้วกลับมากินยากินิกุใกล้อาเมโยโกะ ฤดูเปิด 19 ธ.ค. 2026 – 5 พ.ค. 2027</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Tokyo Ueno New Izu Hotel <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop is-book"><time>06:08 → 07:24</time><div class="sb"><h3>Joetsu Shinkansen · Tokyo → Echigo-Yuzawa</h3><p>ขบวนแรกออกโตเกียว 06:08 ถึง 07:24 ราว ¥6,050–6,790 ต่อเที่ยวต่อคน ขบวนกลับสุดท้ายราว 22:25</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span> <i>· จอง ~17 ม.ค.</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เวลา</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Echigo-Yuzawa%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop is-book"><time>ช่วงเช้า</time><div class="sb"><h3>GALA Yuzawa · กอนโดลาและหิมะ</h3><p>ตั๋วกอนโดลา/เที่ยวชม ~¥5,500 ออนไลน์ ถ้าเล่นสกี ลิฟต์ ¥7,500 ออนไลน์ (ผู้ใหญ่) Snow Enjoyment Park เข้าฟรี</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span> <i>· ซื้อตั๋ว</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคาต้องเช็ก</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=GALA%20Yuzawa%20Snow%20Resort" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>กลางวัน–บ่าย</time><div class="sb"><h3>Food Court PalPal และเลื่อนหิมะ</h3><p>เลื่อนหิมะ ~¥1,000 อาจปิดถ้าหิมะมาก กลับให้ถึงโตเกียวก่อน ~17:00</p><p class="eat"><span>กิน · Eat</span> Food Court PalPal</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เปิดทำการ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=GALA%20Yuzawa%20Food%20Court%20PalPal" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>เย็น</time><div class="sb"><h3>ยากินิกุ Horumonkan</h3><p>ติดอาเมโยโกะ ใกล้โรงแรม</p><p class="eat"><span>กิน · Eat</span> Yakiniku Horumonkan</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Horumonkan%20Ameyoko%20Ueno" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d18" data-i="4" aria-labelledby="h18">
-  <header class="ch-hero">
-    <img src="img/maihama.jpg" alt="ทางเข้าสถานีบริเวณ Tokyo Disney Resort ที่ Maihama" width="1000" height="750" style="object-position:50% 50%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">18</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · พฤหัสบดี · Day 5/8</p>
-      <h2 id="h18">โตเกียวดิสนีย์แลนด์ทั้งวัน</h2>
-      <p class="en" lang="en">A full day at the park</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Disney_Resort_Line_%40_Tokyo_Disney_Resort_%40_Maihama_(9556825668).jpg" rel="noopener" target="_blank">Guilhem Vellut from Annecy, France · CC BY 2.0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">วันเดียวที่ต้องแข่งกับเวลาจอง ตั๋วเปิดขาย 18 ธ.ค. 2026 เวลา 12:00 ตามเวลาไทย</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Tokyo Ueno New Izu Hotel <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop is-book"><time>18 ธ.ค. 12:00 (ไทย)</time><div class="sb"><h3>ซื้อตั๋วดิสนีย์แลนด์</h3><p>= 14:00 JST ราคายังไม่ประกาศ (อ้างอิง พ.ย. 2026 วันธรรมดา ¥9,900–10,900) เวลาเปิด-ปิดสวนรู้ราว 8 ม.ค. 2027</p><div class="meta"><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เวลา</i></span></div></div></li><li class="stop"><time>เช้า</time><div class="sb"><h3>Ueno → JR Maihama</h3><p>ลงสถานี JR Maihama เข้าสวน เครื่องเล่นไอเดีย: Beauty and the Beast, Pooh&#x27;s Hunny Hunt, Big Thunder Mountain, Splash Mountain</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Maihama%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>ทั้งวัน</time><div class="sb"><h3>Premier Access และมื้ออร่อยในสวน</h3><p>Premier Access ซื้อผ่านแอป ¥1,000–2,500 Priority Seating เปิดราว 30 วันก่อน เวลา 10:00 JST</p><p class="eat"><span>กิน · Eat</span> ป๊อปคอร์นที่ Le Big Pop (Tomorrowland) · แกงกะหรี่ Hungry Bear</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ราคา/เวลาจอง</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tokyo%20Disneyland" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>เย็น</time><div class="sb"><h3>ยากิโทริที่ Ueno</h3><p>กลับ Ueno กินที่ Torie หรือ Torinoichi Honten</p><p class="eat"><span>กิน · Eat</span> Torie · Torinoichi Honten</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Torinoichi%20Honten%20Ueno" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d19" data-i="5" aria-labelledby="h19">
-  <header class="ch-hero">
-    <img src="img/shibuya.jpg" alt="ชิบูย่าตอนค่ำ ตึกและป้ายไฟรอบสี่แยก" width="1000" height="750" style="object-position:50% 55%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">19</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · ศุกร์ · Day 6/8</p>
-      <h2 id="h19">อาคาร ถนน และแสงไฟชิบูย่า</h2>
-      <p class="en" lang="en">Harajuku to Shibuya on foot</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_2026-01-17.jpg" rel="noopener" target="_blank">Asanagi · CC0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">วันเดินดูตึกและเมือง ไม่เข้าวัด ไม่ซื้อตั๋วจุดชมวิว ใช้วิวฟรีและสี่แยกเป็นฉากหลัง</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Tokyo Ueno New Izu Hotel <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop"><time>สาย</time><div class="sb"><h3>Harajuku</h3><p>เริ่มด้วยเดินย่านฮาราจูกุ ชมสตรีทและร้านค้า</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Harajuku%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>เที่ยง</time><div class="sb"><h3>Omotesando · สถาปัตยกรรมและมื้อเที่ยง</h3><p>เดินจากฮาราจูกุผ่านโอโมเตะซันโดไปชิบูย่า (~1.5 กม. 15–25 นาที) ชมอาคารดีไซน์เด่น เช่น Omotesando Hills</p><p class="eat"><span>กิน · Eat</span> Yakiniku Ushigoro Omotesando · Heiroku Sushi · KINTAN</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Omotesando%20Hills" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline"><img src="img/omotesando.jpg" alt="ถนนโอโมเตะซันโดและอาคาร Omotesando Hills" width="1000" height="673" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Omotesando Hills and the avenue — Photo: <a href="https://commons.wikimedia.org/wiki/File:Omotesando_Hills_2012.JPG" rel="noopener" target="_blank">Kakidai · CC BY-SA 3.0</a></figcaption></figure></li><li class="stop"><time>ใกล้พระอาทิตย์ตก</time><div class="sb"><h3>Shibuya Crossing และวิวเมืองแบบฟรี</h3><p>ชมสี่แยก Shibuya Crossing และหาจุดชมวิวตึก/สกายไลน์ที่ไม่เสียเงิน (ดาดฟ้าหรือชั้นสาธารณะ)</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน · ฟรี</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· จุดชมวิวฟรี/เวลา</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20Crossing" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>ค่ำ</time><div class="sb"><h3>ยากินิกุ Gyugujo</h3><p>มื้อเย็นที่ Yakiniku Gyugujo ในชิบูย่า (หรือร้านใกล้เคียง)</p><p class="eat"><span>กิน · Eat</span> Yakiniku Gyugujo</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Yakiniku%20Gyugujo%20Shibuya" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d20" data-i="6" aria-labelledby="h20">
-  <header class="ch-hero">
-    <img src="img/tsukiji.jpg" alt="ตรอกในตลาดนอกสึกิจิ ผู้คนเดินเลือกซื้อของ" width="1100" height="825" style="object-position:50% 50%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">20</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · เสาร์ · Day 7/8</p>
-      <h2 id="h20">ตลาดปลา กินซ่า และสะพานยามเย็น</h2>
-      <p class="en" lang="en">Tsukiji, Ginza and Odaiba at sunset</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-03.jpg" rel="noopener" target="_blank">Aimaimyi · CC BY-SA 3.0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">วันยืดหยุ่น เริ่มกินที่ตลาดสึกิจิ เดินเมือง แล้วนั่งรถไฟไร้คนขับไปดูพระอาทิตย์ตกที่โอไดบะ</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> Tokyo Ueno New Izu Hotel <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop"><time>09:30</time><div class="sb"><h3>ตลาดนอกสึกิจิ</h3><p>เดินตลาดหลัง 9:00 พกเงินสด</p><p class="eat"><span>กิน · Eat</span> Itadori Bekkan · Kagura Sushi Honten · Uogashi Yokocho</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tsukiji%20Outer%20Market" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>บ่าย</time><div class="sb"><h3>Ginza → Yurakucho → Shimbashi</h3><p>เดินเมืองช้า ๆ ชมตึกและร้านค้า</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ginza%20Tokyo" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>พระอาทิตย์ตก</time><div class="sb"><h3>Yurikamome → Odaiba · Rainbow Bridge</h3><p>ค่ารถ ~¥470–500 เดินชมวิวสะพานเรนโบว์ยามเย็น</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· ค่ารถโดยประมาณ</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Odaiba%20Seaside%20Park" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stopfig"><figure class="inline"><img src="img/odaiba.jpg" alt="สะพาน Rainbow Bridge ยามค่ำมองจากโอไดบะ" width="1000" height="871" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Rainbow Bridge from Odaiba at night — Photo: <a href="https://commons.wikimedia.org/wiki/File:Rainbow_Bridge_by_night_seen_from_Odaiba_side.jpg" rel="noopener" target="_blank">Syced · CC0</a></figcaption></figure></li><li class="stop"><time>ค่ำ</time><div class="sb"><h3>ดินเนอร์ Yurakucho</h3><p>กินที่ Uomaru Honten หรือ Kitamaru แล้วนั่ง Yamanote กลับ Ueno</p><p class="eat"><span>กิน · Eat</span> Uomaru Honten · Kitamaru</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Uomaru%20Honten%20Yurakucho" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="chapter" id="d21" data-i="7" aria-labelledby="h21">
-  <header class="ch-hero">
-    <img src="img/ameyoko.jpg" alt="ถนนตลาดอาเมโยโกะที่อุเอโนะ ป้ายไฟและแผงขายของสองข้างทาง" width="1000" height="750" style="object-position:50% 55%" loading="lazy" decoding="async">
-    <div class="ch-in">
-      <div class="num" aria-hidden="true">21</div>
-      <p class="date"><span>กุมภาพันธ์ · FEB 2027</span> · อาทิตย์ · Day 8/8</p>
-      <h2 id="h21">ลาก่อน อุเอโนะ</h2>
-      <p class="en" lang="en">One last market, then the flight home</p>
-    </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ameyoko_June_2022.jpg" rel="noopener" target="_blank">Syced · CC0</a></p>
-  </header>
-  <div class="ch-body">
-    <p class="lede">เดินตลาดแค่ช่วงเช้า แล้วออกเดินทางให้ทันเที่ยวบินกลับ</p>
-    <p class="stay"><span>ที่พักคืนนี้ · Stay</span> เช็กเอาท์ Tokyo Ueno New Izu Hotel <span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span></p>
-    <ol class="timeline"><li class="stop"><time>~10:00</time><div class="sb"><h3>Ameyoko</h3><p>เดินตลาดช่วงเช้าเท่านั้น</p><p class="eat"><span>กิน · Eat</span> Minatoya ไคเซ็นด้ง · Uokusa (เปิดตั้งแต่ 11:00)</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· แผน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ameyoko%20Ueno" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>12:30–13:00</time><div class="sb"><h3>Skyliner จาก Keisei Ueno → นาริตะ</h3><p>ให้ถึงนาริตะราว 14:00 ตรวจเทอร์มินัลและเวลาปิดเช็กอินของ ZIPAIR</p><div class="meta"><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span> <i>· คำแนะนำ</i></span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span> <i>· เวลาปิดเช็กอิน</i></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Keisei%20Ueno%20Station" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li><li class="stop"><time>17:00 → 22:15</time><div class="sb"><h3>ZG051 นาริตะ → กรุงเทพฯ</h3><p>ออก 17:00 ถึง 22:15 จบทริป</p><div class="meta"><span class="bd ok"><b>ยืนยันแล้ว</b><span lang="en"> Confirmed</span></span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport" target="_blank" rel="noopener">แผนที่ · Map <span aria-hidden="true">↗</span></a></div></div></li></ol>
-    
-  </div>
-</section>
-
-<section class="quest" id="quest" aria-labelledby="qh">
-  <div class="wrap">
-    <p class="kicker dark">Booking quest</p>
-    <h2 id="qh">รายการที่ต้องลงมือ</h2>
-    <p class="fine">ติ๊กเองได้ จำไว้ในเบราว์เซอร์นี้เท่านั้น <span id="qcount"></span></p>
-    <ul class="ql"><li><label><input type="checkbox" data-q="disney"><span class="qd">18 ธ.ค. 2026 · 12:00 (ไทย)</span><span class="qt">ซื้อตั๋วดิสนีย์แลนด์ วันที่ 18 ก.พ.</span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span></label></li><li><label><input type="checkbox" data-q="val"><span class="qd">ก่อน 14 ก.พ.</span><span class="qt">จองดินเนอร์วาเลนไทน์</span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span></label></li><li><label><input type="checkbox" data-q="fuji"><span class="qd">~15 ม.ค. 2027 · 10:00 JST</span><span class="qt">จอง Fuji Excursion ไป-กลับคาวากุจิโกะ</span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span></span></label></li><li><label><input type="checkbox" data-q="gala"><span class="qd">~17 ม.ค. 2027</span><span class="qt">จองชิงกันเซ็นไป GALA Yuzawa</span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span></span></label></li><li><label><input type="checkbox" data-q="galat"><span class="qd">ก่อนวันไป</span><span class="qt">ซื้อตั๋วกอนโดลา/ลิฟต์ GALA ออนไลน์</span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span></label></li><li><label><input type="checkbox" data-q="prio"><span class="qd">~19 ม.ค. · 10:00 JST</span><span class="qt">Priority Seating ดิสนีย์ (ถ้าต้องการ)</span><span class="bd unv"><b>ยังไม่ตรวจสอบ</b><span lang="en"> Unverified</span></span></label></li><li><label><input type="checkbox" data-q="seat"><span class="qd">ก่อนเดินทาง</span><span class="qt">เลือกที่นั่ง ZIPAIR (กำลังพิจารณาขาไป 52A/B ขากลับ 19J/K)</span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span></label></li><li><label><input type="checkbox" data-q="bag"><span class="qd">ก่อนเดินทาง</span><span class="qt">ถามโรงแรมเรื่องฝากกระเป๋าก่อนเช็กอิน</span><span class="bd book"><b>ต้องจอง</b><span lang="en"> To book</span></span></label></li><li><label><input type="checkbox" data-q="pass"><span class="qd">ก่อน 15 ก.พ.</span><span class="qt">ตัดสินใจเรื่อง JR TOKYO Wide Pass</span><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span></span></label></li><li><label><input type="checkbox" data-q="lounge"><span class="qd">ก่อนจ่าย</span><span class="qt">เลานจ์ผ่าน Trip.com: ยังไม่จ่าย (~฿3,000) จนกว่าแอปยืนยันสิทธิ์</span><span class="bd tent"><b>ยังไม่แน่นอน</b><span lang="en"> Tentative</span></span></label></li></ul>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <h2 class="sec sm">เครดิตภาพ <small lang="en">Photo credits</small></h2>
-    <ul class="cr"><li><a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_20170206.jpg" rel="noopener" target="_blank">Mount Fuji from Lake Kawaguchi 20170206.jpg</a> — Suicasmo, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:New_Year_2009_at_Zojoji_25.jpg" rel="noopener" target="_blank">New Year 2009 at Zojoji 25.jpg</a> — Syced, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Quiet_Nakamise_Asakusa_at_new-coronavirus.jpg" rel="noopener" target="_blank">Quiet Nakamise Asakusa at new-coronavirus.jpg</a> — 番記者, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko_&amp;_Fuji,_Japan_(48852139947).jpg" rel="noopener" target="_blank">Kawaguchiko &amp; Fuji, Japan (48852139947).jpg</a> — dconvertini, CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_park_morning_&amp;_evening_from_Flickr_8656223105_(cropped).jpg" rel="noopener" target="_blank">Arakurayama Sengen park morning &amp; evening from Flickr 8656223105 (cropped).jpg</a> — tzuyaya, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Omoide_yokocho_2024_various_05.jpg" rel="noopener" target="_blank">Omoide yokocho 2024 various 05.jpg</a> — Nesnad, CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:2024_Tokyo_Metropolitan_Government_Building_No.1.jpg" rel="noopener" target="_blank">2024 Tokyo Metropolitan Government Building No.1.jpg</a> — Kakidai, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Gala-Yuzawa_(94209).jpg" rel="noopener" target="_blank">Gala-Yuzawa (94209).jpg</a> — Syced, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Disney_Resort_Line_%40_Tokyo_Disney_Resort_%40_Maihama_(9556825668).jpg" rel="noopener" target="_blank">Disney Resort Line @ Tokyo Disney Resort @ Maihama (9556825668).jpg</a> — Guilhem Vellut from Annecy, France, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_2026-01-17.jpg" rel="noopener" target="_blank">Shibuya Crossing 2026-01-17.jpg</a> — Asanagi, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Omotesando_Hills_2012.JPG" rel="noopener" target="_blank">Omotesando Hills 2012.JPG</a> — Kakidai, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-03.jpg" rel="noopener" target="_blank">Tsukiji Outer Market -03.jpg</a> — Aimaimyi, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Rainbow_Bridge_by_night_seen_from_Odaiba_side.jpg" rel="noopener" target="_blank">Rainbow Bridge by night seen from Odaiba side.jpg</a> — Syced, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ameyoko_June_2022.jpg" rel="noopener" target="_blank">Ameyoko June 2022.jpg</a> — Syced, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Zojoji_temple_(7475558188).jpg" rel="noopener" target="_blank">Tokyo Tower and Zojoji temple (7475558188).jpg</a> — KimonBerlin, CC BY-SA 2.0</li></ul>
-    <p class="fine">แผนที่เส้นทางวาดเองจากข้อมูลชายฝั่ง Natural Earth (สาธารณสมบัติ) ตำแหน่งเป็นค่าประมาณ ภาพทั้งหมดจาก Wikimedia Commons ตามสัญญาอนุญาตที่ระบุ ไม่มีโลโก้หรือตัวละครของสวนสนุก</p>
-  </div>
-</footer>
-
-<aside class="dock" id="dock" aria-label="แผนที่เส้นทาง">
-  <svg class="dock-fb" id="fb" viewBox="0 0 200 200" role="img" aria-label="แผนที่เส้นทางแบบวาด"></svg>
-  <p class="dock-cap" id="dockCap">NRT</p>
-  <button class="dock-btn" id="dockBtn" aria-label="ขยายแผนที่">ขยาย</button>
-</aside>
-
-<script src="coast.js" defer></script>
-<script src="app.js" defer></script>
+<main id="view" tabindex="-1"></main>
+<aside class="now" id="now" aria-label="ตอนนี้และถัดไป"></aside>
+<div class="sheet" id="sheet" hidden></div>
+<noscript><p style="padding:20px">ต้องเปิด JavaScript เพื่อใช้หน้านี้</p></noscript>
+<script src="data.js"></script>
+<script src="coast.js"></script>
+<script src="credits.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
