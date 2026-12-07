@@ -1,0 +1,43 @@
+/* v10 · เครื่องแปลภาษาสองฝั่ง (sunset air) */
+html.tk-open,html.tk-open body{overflow:hidden}
+.tk{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--sa-bg,#fbf8f9);color:var(--sa-ink,#2a2138);font-family:"Anuphan",system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
+.tk[hidden]{display:none}
+.tk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tk-h{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:16px 18px;gap:12px;position:relative}
+.tk-th{padding-bottom:calc(16px + env(safe-area-inset-bottom));background:radial-gradient(90% 70% at 0% 100%,rgba(255,211,182,.6),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(255,196,220,.45),transparent 70%)}
+.tk-ja{transform:rotate(180deg);padding-bottom:calc(16px + env(safe-area-inset-top));background:radial-gradient(90% 70% at 0% 100%,rgba(217,200,255,.6),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(184,236,236,.5),transparent 70%)}
+.tk-out{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;-webkit-user-select:text;user-select:text}
+.tk-big{margin:0;font-size:clamp(1.5rem,7.2vw,2.4rem);font-weight:700;line-height:1.35;word-break:break-word}
+.tk-big:empty{display:none}
+.tk-src{margin:0;font-size:1rem;color:var(--sa-mute,#655b73);line-height:1.5}
+.tk-src:empty{display:none}
+.tk-hint{margin:0;font-size:.92rem;color:var(--sa-mute,#655b73)}
+.tk-hint:empty{display:none}
+.tk-hint.warn{color:#8f1f52;font-weight:600}
+.tk-out.pop .tk-big{animation:tkpop .3s cubic-bezier(.16,1,.3,1)}
+@keyframes tkpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tk-bar{display:flex;align-items:center;justify-content:center;gap:14px}
+.tk-mic{flex:0 1 220px;min-height:64px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--sa-act,#b52c6b);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 16px 40px -16px rgba(86,52,110,.45);-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform .1s cubic-bezier(.16,1,.3,1)}
+.tk-mic:active{transform:scale(.97)}
+.tk-mic svg,.tk-round svg,.tk-close svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tk-mic.on{background:#2a2138}
+.tk-mic.on svg{animation:tkbeat 1s ease-in-out infinite}
+@keyframes tkbeat{50%{transform:scale(1.18)}}
+.tk-round{width:52px;height:52px;flex:0 0 52px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:#fff;color:#8f1f52;box-shadow:0 12px 32px -18px rgba(86,52,110,.35);cursor:pointer}
+.tk-round:disabled{opacity:.35;cursor:default}
+.tk-type{display:flex;gap:8px}
+.tk-type[hidden]{display:none}
+.tk-type input{flex:1;min-width:0;min-height:50px;border:1px solid rgba(42,33,56,.14);border-radius:999px;padding:0 18px;font-size:16px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+.tk-send{min-height:50px;padding:0 18px;border:0;border-radius:999px;background:var(--sa-acc,#fde6ef);color:#8f1f52;font-weight:700;font-size:1rem;cursor:pointer}
+.tk-mid{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#fff;box-shadow:0 0 0 1px rgba(42,33,56,.06),0 12px 32px -18px rgba(86,52,110,.28);z-index:1}
+.tk-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--sa-acc,#fde6ef);color:#8f1f52;cursor:pointer}
+.tk-pair{font-weight:700;font-size:.95rem}
+.tk-auto{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--sa-mute,#655b73);min-height:44px;cursor:pointer}
+.tk-auto input{width:18px;height:18px;accent-color:var(--sa-act,#b52c6b)}
+.tk :focus-visible{outline:3px solid #8f1f52;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tk-mic,.tk-out.pop .tk-big,.tk-mic.on svg{animation:none;transition:none}}
+/* ทางเข้าในหน้าเครื่องมือ */
+.tk-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:24px;padding:16px 18px;background:#fff;box-shadow:var(--sa-float,0 16px 40px -16px rgba(86,52,110,.32));color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.tk-entry .ic{flex:0 0 52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--sa-act,#b52c6b);color:#fff}
+.tk-entry .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tk-entry b{display:block;font-size:1.1rem}.tk-entry small{display:block;color:var(--sa-mute,#655b73);font-size:.85rem;line-height:1.4}
