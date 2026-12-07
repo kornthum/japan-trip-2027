@@ -59,8 +59,6 @@ function stBadges(s){
 function stLine(s){var o=[];s.s.forEach(function(k){if(ST[k])o.push(ST[k])});return o.length?'<p class="fine">สถานะ: '+esc(o.join(" · "))+'</p>':""}
 
 /* ---------- ภาพ ---------- */
-function photo(k,cls){var c=CREDITS[k];if(!c)return"";return'<img class="'+(cls||"")+'" src="../img/'+c.file+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'" decoding="async">'}
-function credit(k){var c=CREDITS[k];return c?esc(c.author)+" · "+esc(c.lic):""}
 
 /* ---------- หน้าวันนี้ (หน้าแรก) ---------- */
 function stopLine(s){var h='';
@@ -68,11 +66,14 @@ function stopLine(s){var h='';
   var d=String(s.d||"");var first=d.split(/[.。!]\s/)[0]||d;if(first.length>150)first=first.slice(0,147)+"…";
   if(first)h+='<p class="dd">'+esc(first)+'</p>';
   return h}
+function ico(s,sz){return V9.tile(V9.iconFor(s),sz||40)}
+function hopTxt(s){return s&&s.go&&(s.go.m||s.go.min)?esc(s.go.m||"")+(s.go.min?' · ~'+esc(s.go.min)+' นาที':''):''}
+function dayCover(D,txt){return'<section class="cov9">'+V9.cover(D.d)+'<div class="cvt">'+txt+'</div></section>'}
 function viewToday(){
   var ms=nowMs(),ph=phase(ms),h='<div class="td">';
   if(ph==="before"){
     var fo=Date.parse(FLIGHT_OUT)-ms,D0=DAYS[0],nb=nextBooking(ms);
-    h+='<section class="hero"><div class="hero-ph">'+photo("hero","")+'</div><div class="hero-tx"><p class="kick">13–21 ก.พ. 2027</p><h1>ญี่ปุ่น<br>หน้าหนาว</h1><p class="cnt" id="cnt">'+(fo>0?fmtDur(fo):"บินแล้ว")+'</p><p class="cap">ถึงเที่ยวบิน ZG052 · 13 ก.พ. 23:45 เวลาไทย</p></div><p class="pc">ภาพ '+credit("hero")+'</p></section>';
+    h+='<section class="cov9 tall">'+V9.cover(14)+'<div class="cvt"><small>13–21 ก.พ. 2027</small><h1>ญี่ปุ่นหน้าหนาว</h1><div class="cnt9" id="cnt">'+(fo>0?fmtDur(fo):"บินแล้ว")+'</div><small>ถึงเที่ยวบิน ZG052 · 13 ก.พ. 23:45 เวลาไทย</small></div></section>';
     if(nb)h+='<div class="c hot"><div class="k">ต้องลงมือถัดไป · '+esc(nb.lbl)+'</div><h2>'+esc(nb.t)+'</h2>'+(nb.x?'<div class="t">'+esc(nb.x)+'</div>':'')+'<div class="row2"><a class="btn" href="#/book">ดูรายการจอง</a></div></div>';
     h+='<div class="c"><div class="k q">วันแรก · '+D0.d+' ก.พ. '+esc(D0.wd)+'</div><h2>'+esc(D0.title)+'</h2><ul class="tl">';
     D0.stops.slice(0,4).forEach(function(s){h+='<li><span class="t">'+esc(s.t)+'</span><span>'+esc(s.n)+'</span></li>'});
@@ -82,15 +83,17 @@ function viewToday(){
   }else{
     var D=dayOf(ms),cn=curNext(ms),c=cn.c,n=cn.n,n2=null;
     if(n){var ix=FLAT.indexOf(n);n2=FLAT[ix+1]||null}
-    h+='<div class="td-hd"><small>'+(D?'วันที่ '+(DAYS.indexOf(D)+1)+' จาก '+DAYS.length+' · '+esc(D.wd)+' '+D.d+' ก.พ.':'ระหว่างทริป')+'</small><h1>'+esc(D?D.title:"ระหว่างทริป")+'</h1></div>';
+    if(D)h+=dayCover(D,'<small>วันที่ '+(DAYS.indexOf(D)+1)+' จาก '+DAYS.length+' · '+esc(D.wd)+' '+D.d+' ก.พ.</small><h1>'+esc(D.title)+'</h1>');
+    else h+='<div class="td-hd"><small>ระหว่างทริป</small><h1>ระหว่างทริป</h1></div>';
     if(n){
-      h+='<div class="c hot"><div class="k">ถัดไป · '+(n.ts>ms?'อีก '+fmtDur(n.ts-ms):'ถึงเวลาแล้ว')+'</div><h2>'+esc(n.n)+'</h2><div class="t">'+esc(n.t)+(n.day!==D?' · '+n.day.d+' ก.พ.':'')+'</div>'+stopLine(n)+
+      h+='<div class="c hot"><div class="k">ถัดไป · '+(n.ts>ms?'อีก '+fmtDur(n.ts-ms):'ถึงเวลาแล้ว')+'</div><div class="nx9">'+ico(n,56)+'<div class="dd9"><h2>'+esc(n.n)+'</h2><div class="t">'+esc(n.t)+(n.day!==D?' · '+n.day.d+' ก.พ.':'')+'</div></div></div>'+(hopTxt(n)?'<div class="go9"><b>ไปยังไง</b> '+hopTxt(n)+'</div>':'')+
+        (function(){var m=V9.mini(c&&c.day===n.day?c:null,n);return m?'<a class="mlink" href="../index.html?d='+n.day.d+'">'+m+'<span>ดูแผนที่เต็ม ›</span></a>':''})()+
         '<div class="row2"><a class="btn" href="'+esc(navUrl(n))+'" target="_blank" rel="noopener">นำทาง</a><a class="btn ghost" href="#/d/'+n.day.d+'">ดูในแผน</a></div></div>';
-      if(n2)h+='<div class="c"><div class="k q">ต่อจากนั้น</div><h3>'+esc(n2.n)+' '+stBadges(n2)+'</h3><div class="t">'+esc(n2.t)+(n2.day!==n.day?' · '+n2.day.d+' ก.พ.':'')+'</div></div>';
+      if(n2)h+='<div class="c"><div class="k q">ต่อจากนั้น</div><div class="nx9">'+ico(n2,44)+'<div class="dd9"><h3>'+esc(n2.n)+' '+stBadges(n2)+'</h3><div class="t">'+esc(n2.t)+(n2.day!==n.day?' · '+n2.day.d+' ก.พ.':'')+'</div></div></div></div>';
     }else h+='<div class="c"><p>ไม่มีกำหนดการถัดไปแล้ว</p></div>';
-    if(D){h+='<div class="c"><div class="k q">ทั้งวัน</div><ul class="tl">';
-      D.stops.forEach(function(s){var cls=c&&s.ts<c.ts?"done":(c&&s===c?"cur":"");h+='<li class="'+cls+'"><span class="t">'+esc(s.t)+'</span><span>'+esc(s.n)+'</span></li>'});
-      h+='</ul><div class="row2"><a class="btn ghost" href="#/d/'+D.d+'">ดูแผนวันนี้เต็ม ๆ</a></div></div>'}
+    if(D){h+='<div class="c"><div class="k q">ทั้งวัน</div><ul class="tl9a">';
+      D.stops.forEach(function(s,i){var cls=c&&s.ts<c.ts?"done":(c&&s===c?"cur":"");h+=(i&&hopTxt(s)?'<li class="hopli"><div class="hop9a">'+hopTxt(s)+'</div></li>':'')+'<li class="'+cls+'"><span class="tm9">'+esc(s.t)+'</span>'+ico(s,38)+'<span class="nm9"><b>'+esc(s.n)+'</b></span></li>'});
+      h+='</ul><div class="row2"><a class="btn ghost" href="#/d/'+D.d+'">ดูแผนวันนี้เต็ม ๆ</a><a class="btn ghost" href="../index.html?d='+D.d+'">แผนที่วันนี้</a></div></div>'}
   }
   return h+'</div>';
 }
@@ -99,7 +102,7 @@ function viewToday(){
 function viewTrip(){
   var ms=nowMs(),done=LS.get("bk",{}),nb=nextBooking(ms),n=0;BOOKINGS.forEach(function(b){if(done[b.id])n++});
   var h='<div class="td"><div class="td-hd"><small>13–21 ก.พ. 2027</small><h1>ทริป 8 วัน</h1></div><div class="c"><ol class="days">';
-  DAYS.forEach(function(D){h+='<li><a href="#/d/'+D.d+'"><span class="n">'+D.d+'</span><span class="t"><b>'+esc(D.title)+'</b><small>'+esc(D.wd)+' · '+esc(D.money.n)+'</small></span></a></li>'});
+  DAYS.forEach(function(D){var st0=D.stops.filter(function(x){return x.star})[0]||D.stops[0];h+='<li><a href="#/d/'+D.d+'"><span class="n">'+D.d+'</span>'+V9.tile(V9.iconFor(st0),40)+'<span class="t"><b>'+esc(D.title)+'</b><small>'+esc(D.wd)+' · '+esc(D.money.n)+'</small></span></a></li>'});
   h+='</ol></div>';
   h+='<div class="c"><div class="k">รายการจอง · ทำแล้ว '+n+'/'+BOOKINGS.length+'</div>'+(nb?'<h3>ถัดไป: '+esc(nb.t)+'</h3><div class="t">'+esc(nb.lbl)+'</div>':'<h3>ไม่มีรายการค้าง</h3>')+'<div class="row2"><a class="btn" href="#/book">เปิดรายการจอง</a></div></div>';
   h+='<div class="c"><div class="k q">ที่ยืนยันแล้ว</div><dl class="fl"><div><dt>ขาไป</dt><dd><b>ZG052</b> BKK → NRT · 13 ก.พ. 23:45 → 14 ก.พ. 07:30</dd></div><div><dt>ขากลับ</dt><dd><b>ZG051</b> NRT → BKK · 21 ก.พ. 17:00 → 22:15</dd></div>';
@@ -114,18 +117,18 @@ var curMap=null;
 function viewDay(n){
   var D=null;DAYS.forEach(function(x){if(x.d===n)D=x});if(!D)return'<p class="blk">ไม่พบวันนี้ <a href="#/">กลับ</a></p>';
   var ms=nowMs(),cn=curNext(ms),focus=(phase(ms)==="during"&&dayOf(ms)===D&&cn.n&&cn.n.day===D)?cn.n:null;
-  var h='<section class="dayhd">'+(isTrip()?"":'<div class="dph">'+photo(D.hero,"")+'<p class="pc">ภาพ '+credit(D.hero)+' · ภาพตัวอย่างสถานที่ ถ่ายต่างปี</p></div>')+
+  var h='<section class="dayhd">'+'<div class="dph v9">'+V9.cover(D.d)+'</div>'+
    '<div class="dtx"><p class="kick">'+D.d+' ก.พ. 2027 · '+esc(D.wd)+'</p><h1>'+esc(D.title)+'</h1><p class="en" lang="en">'+esc(D.en)+'</p></div></section>';
   h+='<section class="money"><p class="kick">ช่วงเวลาสำคัญของวัน</p><h2>'+esc(D.money.n)+'</h2><p class="when">'+esc(D.money.time)+'</p><p class="wx"><b>แผนสำรองถ้าอากาศไม่ดี</b> '+esc(D.money.wx)+'</p></section>';
   if(!isTrip()&&D.note)h+='<p class="note">'+esc(D.note)+'</p>';
-  h+='<section class="mapw"><div class="map" id="map"><svg id="svgmap" class="svgmap" role="img" aria-label="แผนที่เส้นทางของวัน (ภาพวาดออฟไลน์)"></svg></div><p class="mapc" id="mapc"></p></section>';
+  h+='<section class="mapw"><div class="map" id="map"><svg id="svgmap" class="svgmap" role="img" aria-label="แผนที่เส้นทางของวัน (ผังสายรถไฟ ออฟไลน์)"></svg></div><p class="mapc" id="mapc"></p></section>';
   h+='<ol class="stops" id="stops">';
   var lastBlock=null;
   D.stops.forEach(function(s,i){
     var w=worst(s),open=(focus&&focus===s);
     h+='<li class="stop st-'+w+(s.star?' star':'')+'" id="s-'+s.id+'" data-i="'+i+'">'+
      (s.go&&(s.go.m||s.go.min)&&i>0?'<p class="leg"><span>'+esc(s.go.m||"")+(s.go.min?' · ~'+esc(s.go.min)+' นาที':'')+'</span></p>':'')+
-     '<button class="row" aria-expanded="'+(open?"true":"false")+'" aria-controls="x-'+s.id+'"><span class="tm">'+esc(s.t)+'</span><span class="nm"><b>'+esc(s.n)+'</b>'+(s.jp?'<i lang="ja">'+esc(s.jp)+'</i>':'')+'</span><span class="sb">'+stBadges(s)+'</span></button>'+
+     '<button class="row" aria-expanded="'+(open?"true":"false")+'" aria-controls="x-'+s.id+'"><span class="tm">'+esc(s.t)+'</span>'+ico(s,40)+'<span class="nm"><b>'+esc(s.n)+'</b>'+(s.jp?'<i lang="ja">'+esc(s.jp)+'</i>':'')+'</span><span class="sb">'+stBadges(s)+'</span></button>'+
      '<div class="det" id="x-'+s.id+'"'+(open?"":" hidden")+'>'+stopDetail(s)+'</div></li>';
   });
   h+='</ol>';
@@ -149,34 +152,15 @@ function bounds(D){var a=[999,999,-999,-999];D.stops.forEach(function(s){a[0]=Ma
 var SVGNS="http://www.w3.org/2000/svg";
 function initSvgMap(D,sel){
   var svg=$("#svgmap");if(!svg)return;
-  var K=COAST.k,b=bounds(D);
-  function X(lon){return lon*K*100}function Y(lat){return -lat*100}
-  var x0=X(b[1]),x1=X(b[3]),y0=Y(b[2]),y1=Y(b[0]);
-  var w=Math.max(x1-x0,40),hh=Math.max(y1-y0,40);
-  var padx=w*0.28+6,pady=hh*0.28+6;
-  var W=svg.parentNode.clientWidth||340,H=svg.parentNode.clientHeight||240;
-  var vw=w+padx*2,vh=hh+pady*2;
-  var asp=W/H;if(vw/vh<asp)vw=vh*asp;else vh=vw/asp;
-  var cx=(x0+x1)/2,cy=(y0+y1)/2;
-  svg.setAttribute("viewBox",(cx-vw/2)+" "+(cy-vh/2)+" "+vw+" "+vh);
-  var sc=vw/W;
-  var h='<rect x="'+(cx-vw/2)+'" y="'+(cy-vh/2)+'" width="'+vw+'" height="'+vh+'" class="sea"/><path d="'+COAST.d+'" class="land"/>';
-  var pts=D.stops.map(function(s){return X(s.ll[1]).toFixed(1)+","+Y(s.ll[0]).toFixed(1)}).join(" ");
-  h+='<polyline id="rl" points="'+pts+'" class="rline" style="stroke-width:'+(3*sc)+'px"/>';
-  D.stops.forEach(function(s,i){
-    h+='<g class="mk" data-id="'+s.id+'" transform="translate('+X(s.ll[1]).toFixed(1)+','+Y(s.ll[0]).toFixed(1)+')"><circle r="'+(11*sc)+'" class="mc st-'+worst(s)+'"/><text y="'+(4*sc)+'" style="font-size:'+(11*sc)+'px" text-anchor="middle">'+(i+1)+'</text></g>';
-  });
-  svg.innerHTML=h;
-  var rl=$("#rl");
-  if(rl&&!RM&&rl.getTotalLength){var L=rl.getTotalLength();rl.style.strokeDasharray=L;rl.style.strokeDashoffset=L;rl.getBoundingClientRect();rl.style.transition="stroke-dashoffset 1.4s ease-out";requestAnimationFrame(function(){rl.style.strokeDashoffset=0})}
-  svg.onclick=function(e){var g=e.target.closest&&e.target.closest(".mk");if(g)selectStop(g.getAttribute("data-id"),true)};
+  V9.draw(svg,D,{sel:sel,aspect:(svg.parentNode.clientWidth||340)/(svg.parentNode.clientHeight||240)});
+  svg.onclick=function(e){var g=e.target.closest&&e.target.closest(".pin");if(g)selectStop(g.getAttribute("data-id"),true)};
   MAPST.svg=svg;MAPST.D=D;
 }
 function destroyMap(){if(curMap){try{curMap.remove()}catch(e){}curMap=null}MAPST={}}
 function selectStop(id,scroll){
   var D=MAPST.D;if(!D)return;var s=null;D.stops.forEach(function(x){if(x.id===id)s=x});if(!s)return;
   $("#mapc").textContent=(D.stops.indexOf(s)+1)+". "+s.n+" · "+s.t+(s.a?" · "+s.a:"");
-  var gs=document.querySelectorAll("#svgmap .mk");for(var i=0;i<gs.length;i++)gs[i].classList.toggle("sel",gs[i].getAttribute("data-id")===id);
+  initSvgMap(D,id);
   if(scroll){var el=$("#s-"+id);if(el){toggleStop(el,true);el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}}
 }
 function toggleStop(li,force){
@@ -219,10 +203,7 @@ function calcPass(){
 
 /* ---------- เครดิต ---------- */
 function viewCredits(){
-  var h='<section class="blk"><h1>เครดิต</h1><h2>ภาพถ่าย</h2><ul class="cr">';
-  Object.keys(CREDITS).forEach(function(k){var c=CREDITS[k];h+='<li><a href="'+esc(c.page)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a> โดย '+esc(c.author)+' · '+esc(c.lic)+' (Wikimedia Commons) ปรับโทนสี/ขนาดแล้ว</li>'});
-  h+='</ul><p class="fine">ภาพเป็นตัวอย่างสถานที่ ถ่ายต่างปี/ต่างฤดู ไม่ใช่ภาพของทริปนี้</p><h2>แผนที่</h2><p class="fine">แผนที่ภาพประกอบวาดเองด้วย SVG · GSAP (GreenSock Standard "no charge" license) · แผนที่วาดออฟไลน์จากเส้นชายฝั่ง Natural Earth (สาธารณสมบัติ) · ฟอนต์ Noto (SIL OFL) · ตำแหน่งบนแผนที่เป็นค่าประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่</p></section>';
-  return h;
+  return'<section class="blk"><h1>เครดิต</h1><h2>ภาพ</h2><p class="fine">ไอคอน ฉากปกรายวัน และผังสายรถไฟวาดเองด้วย SVG ไม่ใช้ภาพถ่ายจากภายนอก</p><h2>แผนที่และข้อมูล</h2><p class="fine">ผังสายรถไฟเป็นภาพประกอบโดยประมาณ ไม่ใช่มาตราส่วนจริง · ตำแหน่งสถานที่ใช้พิกัดโดยประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่ · ฟอนต์ Anuphan (SIL OFL)</p></section>';
 }
 
 /* ---------- Router ---------- */
