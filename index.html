@@ -3,36 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Japan 2027 · คู่มือเดินทาง 13–21 ก.พ.</title>
-<meta name="description" content="คู่มือเดินทางญี่ปุ่น 13–21 ก.พ. 2027 ดูว่าตอนนี้ทำอะไร ถัดไปไปไหน พร้อมแผนที่ ใช้ออฟไลน์ได้">
+<title>Japan 2027 · แผนที่ทริป</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#fff6e2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--ink:#243350;--paper:#fff6e2;--sea:#cfe8f1;--line:#243350;--org:#f59a23}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 "Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+.stripe{height:12px;background:var(--org)}
+.title{display:flex;align-items:center;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
+.title span{border:3px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;padding:2px 12px 4px;font:800 1.5rem/1.15 "Noto Serif Thai",serif;background:#fff}
+.title span.b{background:var(--ink);color:#fff}
+.title small{font-size:.8rem;margin-left:auto;text-align:right;line-height:1.3}
+.chips{display:flex;gap:6px;padding:12px 12px 6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:44px;height:44px;border-radius:99px;border:3px solid var(--c,var(--ink));background:#fff;font-weight:800;font-size:1.05rem;cursor:pointer;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px}
+.chip small{font-size:.58rem;font-weight:500;margin-top:1px}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
+.chip.all{--c:var(--ink)}
+.strip{margin:2px 12px 6px;min-height:76px}
+.strip h2{margin:0;font:800 1.15rem/1.3 "Noto Serif Thai",serif}
+.strip p{margin:2px 0;font-size:.86rem}
+.strip .w{color:#8a3d12}
+.strip .hint{font-size:.88rem}
+.mapw{aspect-ratio:520/730;position:relative;margin:0 6px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--sea)}
+svg{display:block;width:100%;height:100%;touch-action:manipulation}
+svg text{font-family:"Noto Sans Thai",system-ui,sans-serif}
+.land{fill:#fbf1d6}
+.zone{opacity:.9}
+.rt{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;transition:opacity .35s}
+.rt.drawn{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out,opacity .35s}
+svg.sel .rt:not(.on){opacity:.1}
+svg.sel .rt.on{stroke-width:8}
+.lm{cursor:pointer;transition:opacity .3s}
+svg.sel .lm.off{opacity:.3}
+.lm:focus-visible{outline:none}.lm:focus-visible .ring{stroke:#000;stroke-width:3;stroke-dasharray:4 3}
+.ring{fill:none;stroke:none}
+.lbl rect{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.lbl text{font-size:13px;font-weight:700;fill:var(--ink)}
+.dg{display:none}svg.sel .dg.on{display:block}
+.dot{fill:#fff;stroke-width:4;cursor:pointer}
+.dg text.n{font-size:11px;font-weight:800;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.dg .sl{fill:#fff;stroke:var(--ink);stroke-width:1.4;opacity:.96}
+.dg text.sn{font-size:12.5px;font-weight:700;fill:var(--ink);pointer-events:none}
+.inset{fill:#fffaf0;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:7 5}
+.it{font-size:13px;font-weight:700;fill:var(--ink)}
+.zt{font:800 13px "Noto Sans Thai",sans-serif;letter-spacing:.04em;opacity:.75}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.spin{animation:spin 24s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.twk{animation:twk 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twk{50%{opacity:.25;transform:scale(.6)}}
+.card{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;max-width:560px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 10px 30px rgba(20,30,50,.35);overflow:hidden;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:72vh;overflow-y:auto}
+.card.open{transform:none}
+.card .ph{width:100%;height:130px;object-fit:cover;display:block}
+.card .bd{padding:12px 14px 14px;border-top:6px solid var(--c)}
+.card h3{margin:0;font:800 1.18rem/1.3 "Noto Serif Thai",serif}
+.card .tm{font-weight:700;color:var(--c);font-size:.88rem}
+.card p{margin:6px 0;font-size:.92rem}
+.card .cr{font-size:.66rem;color:#5d6470}
+.card .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:1.2rem;font-weight:800;cursor:pointer}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn.g{background:#fff;color:var(--ink)}
+.bdg{display:inline-block;font-size:.7rem;font-weight:700;padding:0 8px;border-radius:99px;border:1px solid;margin-right:4px}
+.bdg.ok{color:#2f6b4f;background:#e5efe8;border-color:transparent}.bdg.tent{color:#5d6470;border-color:#bbb}.bdg.book{background:#b8381f;color:#fff;border-color:#b8381f}.bdg.unv{color:#8a5a00;border-color:#8a5a00;border-style:dashed}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ink)}
+.dock a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:.82rem;font-weight:600;padding:8px 2px;border-radius:10px;border:1.5px solid #ffffff55;min-height:44px;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.fine{font-size:.74rem;padding:8px 14px;color:#4b5568}
+#tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;z-index:2}
+.mapw::after{content:"";position:absolute;inset:0;background:url(img/grain.png);pointer-events:none;mix-blend-mode:multiply;z-index:3;opacity:.7}
+#sun{position:absolute;width:26px;height:26px;border-radius:50%;z-index:4;pointer-events:none;border:2px solid var(--ink);background:#ffd33d;left:0;top:0}
+#sun.moon{background:#f1efe6;box-shadow:inset -7px 0 0 #c9c6ba}
+.zb{position:absolute;right:8px;bottom:8px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:1.3rem;cursor:pointer;box-shadow:2px 3px 0 rgba(36,51,80,.3)}
+.tmw{display:flex;align-items:center;gap:10px;margin:8px 12px 2px}
+.tmw label{font-size:.82rem;font-weight:700;white-space:nowrap;min-width:6.4em}
+.tmw input{flex:1;accent-color:var(--ink);height:32px}
+.art{filter:url(#wob)}.moving .art{filter:none}
+.glow{opacity:calc(var(--night,0)*.9);pointer-events:none}
+.detail{display:none}svg.z2 .detail{display:block}
+svg.z2 .lbl text{font-size:12px}
+.quip{font-style:italic;color:#4b5568;font-size:.86rem}
+.stn rect{fill:#243350}.stn text{fill:#fff;font-size:11px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rt{stroke-dashoffset:0}}
+@media (min-width:640px){.mapw,.chips,.strip,.title{max-width:640px;margin-left:auto;margin-right:auto}.mapw{margin:0 auto}}
+</style>
 </head>
 <body>
-<a class="skip" href="#view">ข้ามไปเนื้อหา</a>
-<header class="top" id="top">
-  <div class="top-r1">
-    <a class="brand" href="#/" aria-label="หน้าภาพรวม"><b>JAPAN</b> 2027</a>
-    <span class="chip" id="net" role="status">กำลังตรวจ</span>
-    <div class="seg" role="group" aria-label="โหมดการแสดงผล">
-      <button id="mPlan" aria-pressed="true">วางแผน</button>
-      <button id="mTrip" aria-pressed="false">เดินทาง</button>
-    </div>
-  </div>
-  <nav class="tabs" id="tabs" aria-label="เมนู"></nav>
-</header>
-<main id="view" tabindex="-1"></main>
-<aside class="now" id="now" aria-label="ตอนนี้และถัดไป"></aside>
-<div class="sheet" id="sheet" hidden></div>
-<noscript><p style="padding:20px">ต้องเปิด JavaScript เพื่อใช้หน้านี้</p></noscript>
-<script src="data.js"></script>
-<script src="coast.js"></script>
-<script src="credits.js"></script>
-<script src="app.js"></script>
+<div class="stripe"></div>
+<header class="title"><span>ญี่ปุ่น</span><span class="b">Travel</span><span>MAP</span><small>13–21 ก.พ. 2027<br>แผนที่ภาพประกอบของเรา</small></header>
+<nav class="chips" id="chips" aria-label="เลือกวัน"></nav>
+<section class="strip" id="strip" aria-live="polite"></section>
+<div class="tmw"><label for="tm" id="tl">เวลา 17:00</label><input id="tm" type="range" min="6" max="22" step="0.25" value="17" aria-label="เวลาของวันบนแผนที่"></div>
+<div class="mapw"><div id="tint"></div><div id="sun" aria-hidden="true"></div><div class="zb"><button id="zi" aria-label="ซูมเข้า">+</button><button id="zo" aria-label="ซูมออก">−</button><button id="zr" aria-label="กลับมุมมองรวม">⟲</button></div><svg id="map" viewBox="0 0 520 730" role="img" aria-label="แผนที่ภาพประกอบเส้นทางทริป 8 วัน แตะสถานที่เพื่อดูรายละเอียด"></svg></div>
+<p class="fine">ซูม: ปุ่ม +/− หรือใช้สองนิ้วถ่าง · แผนที่วาดเพื่อความเพลิดเพลิน ไม่ใช่มาตราส่วนจริง ตำแหน่งโดยประมาณ ราคา/เวลาส่วนใหญ่ยังไม่ตรวจสอบ (ดูป้ายในการ์ด) ภาพถ่ายในการ์ดเป็นภาพตัวอย่างจาก Wikimedia Commons · แอนิเมชันด้วย GSAP (GreenSock, Standard "no charge" license) · แผนที่ 3 มิติ: MapLibre GL JS (BSD-3-Clause), © OpenFreeMap, OpenMapTiles, ผู้ร่วมสร้าง OpenStreetMap (ODbL); ภูมิประเทศ: AWS Terrain Tiles (Mapzen, NASA SRTM, GMTED ฯลฯ)</p>
+<aside class="card" id="card" aria-live="polite"></aside>
+<nav class="dock" aria-label="เครื่องมืออื่น"><a href="app/index.html#/">โหมดเดินทาง</a><a href="app/index.html#/book">เช็กลิสต์จอง</a><a href="app/index.html#/tools">เครื่องมือ</a><a href="app/index.html#/credits">เครดิต</a></nav>
+<script src="vendor/gsap.min.js"></script><script src="vendor/MotionPathPlugin.min.js"></script><script src="data.js"></script><script src="credits.js"></script>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg",RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL={14:"#e4572e",15:"#f0a30a",16:"#2a7fbf",17:"#18a5a5",18:"#c2388e",19:"#4f9a2e",20:"#7a4fb5",21:"#8b5a3c"};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* ตำแหน่งบนแผนที่ภาพประกอบ (ไม่ใช่พิกัดจริง) */
+var P={"14a":[490,44],"14b":[372,150],"14c":[452,196],"14d":[392,226],"14e":[262,478],"14f":[330,352],"14g":[342,378],"14h":[392,226],
+"15a":[112,300],"15b":[48,694],"15c":[104,690],"15d":[150,696],"15e":[196,640],"15f":[206,672],
+"16a":[196,660],"16c":[60,704],"15k":[70,708],"16d":[112,300],"16e":[78,252],"16f":[74,326],"16g":[152,278],"16h":[414,184],
+"17a":[40,112],"17b":[112,58],"17c":[62,70],"17d":[150,112],"17e":[372,150],"17f":[398,172],
+"18a":[316,694],"18b":[412,652],"18c":[392,190],
+"19a":[132,392],"19b":[150,410],"19c":[88,372],"19d":[170,440],"19e":[110,484],"19f":[136,504],"19g":[414,184],
+"20a":[404,440],"20b":[352,318],"20c":[326,336],"20d":[322,428],"20e":[446,520],"20f":[352,536],"20g":[346,392],
+"21a":[400,172],"21b":[372,150],"21c":[490,44],"21d":[490,44]};
+var OFF={17:[[350,318],[300,260],[300,96]],"17end":[[300,100],[372,100]]};
+var TK=[350,326],UH=[414,184];
+function ptsFor(D){
+  var s=D.stops.map(function(x){return P[x.id]}).filter(Boolean),d=D.d,out;
+  if(d===14)out=[P["14a"],P["14b"],P["14c"],[320,300],P["14e"],[300,420],[330,352],P["14g"]];
+  else if(d===15)out=[P["14d"],[330,260],P["15a"],[24,420],[24,620],P["15b"],P["15c"],P["15d"],P["15e"],P["15k"],P["15f"]];
+  else if(d===16)out=[P["16a"],P["16c"],[24,620],[24,420],P["16d"],P["16e"],P["16g"]];
+  else if(d===17)out=[TK,[300,300],[300,100],P["17a"],P["17c"],P["17b"],[300,125],P["17e"]];
+  else if(d===18)out=[TK,[345,560],P["18a"],P["18b"]];
+  else if(d===19)out=[P["19a"],P["19c"],P["19d"],P["19e"]];
+  else if(d===20)out=[P["20a"],P["20b"],P["20d"],[390,500],P["20e"],P["20f"]];
+  else out=[P["21a"],P["21b"],P["21c"]];
+  return out;
+}
+function rpath(p,r){
+  var d="M"+p[0][0]+","+p[0][1];
+  for(var i=1;i<p.length-1;i++){
+    var a=p[i-1],b=p[i],c=p[i+1];
+    var l1=Math.hypot(a[0]-b[0],a[1]-b[1])||1,l2=Math.hypot(c[0]-b[0],c[1]-b[1])||1,rr=Math.min(r,l1/2,l2/2);
+    d+=" L"+(b[0]+(a[0]-b[0])/l1*rr).toFixed(1)+","+(b[1]+(a[1]-b[1])/l1*rr).toFixed(1)+" Q"+b[0]+","+b[1]+" "+(b[0]+(c[0]-b[0])/l2*rr).toFixed(1)+","+(b[1]+(c[1]-b[1])/l2*rr).toFixed(1);
+  }
+  var e=p[p.length-1];return d+" L"+e[0]+","+e[1];
+}
+function loop(p){ // closed smooth
+  var n=p.length,d="M"+p[0];
+  for(var i=0;i<n;i++){var a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
+    d+=" C"+(b[0]+(c[0]-a[0])/6)+","+(b[1]+(c[1]-a[1])/6)+" "+(c[0]-(e[0]-b[0])/6)+","+(c[1]-(e[1]-b[1])/6)+" "+c[0]+","+c[1]}
+  return d+"Z";
+}
+var W="#fff",K="#243350";
+/* ภาพประกอบวาดเอง: g(x,y,scale,inner) */
+var ART={
+tower:'<path d="M0-58 L-16 0 H16Z" fill="#e8452c" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M-9-24H9M-12-10H12" stroke="#fff" stroke-width="3"/><rect x="-11" y="-30" width="22" height="5" rx="2" fill="#fff" stroke="'+K+'" stroke-width="1.4"/><path d="M0-58V-72" stroke="'+K+'" stroke-width="2"/><path d="M-6 0 L0-14 L6 0" fill="none" stroke="'+K+'" stroke-width="1.2"/><g class="twk"><circle cx="0" cy="-76" r="2.5" fill="#ffd33d"/></g>',
+shibuya:'<rect x="-30" y="-12" width="60" height="42" rx="6" fill="#58627a" stroke="'+K+'" stroke-width="1.6"/><g stroke="#fff" stroke-width="2.6"><path d="M-24 -6L24 24M24-6L-24 24"/><path d="M-8 -12V30M8-12V30" stroke-width="2"/></g><rect x="-26" y="-44" width="22" height="32" fill="#7fb0d8" stroke="'+K+'" stroke-width="1.6"/><rect x="2" y="-36" width="24" height="24" fill="#f3a712" stroke="'+K+'" stroke-width="1.6"/><path d="M-22-38h14M-22-30h14M-22-22h14" stroke="#fff" stroke-width="2"/>',
+torii:'<g stroke="'+K+'" stroke-width="1.6"><path d="M-22-32 Q0-42 22-32 L20-26 H-20Z" fill="#d6402a"/><rect x="-16" y="-24" width="32" height="5" fill="#d6402a"/><rect x="-14" y="-26" width="6" height="40" fill="#d6402a"/><rect x="8" y="-26" width="6" height="40" fill="#d6402a"/></g><circle cx="-30" cy="8" r="10" fill="#5fae4a" stroke="'+K+'" stroke-width="1.4"/><circle cx="30" cy="6" r="12" fill="#4a9a3c" stroke="'+K+'" stroke-width="1.4"/>',
+ameyoko:'<path d="M-30 12 V-18 Q0-40 30-18 V12" fill="none" stroke="'+K+'" stroke-width="2"/><rect x="-22" y="-30" width="44" height="16" rx="3" fill="#d6402a" stroke="'+K+'" stroke-width="1.6"/><text y="-18" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">アメ横</text><g stroke="'+K+'" stroke-width="1.2"><circle cx="-18" cy="-4" r="6" fill="#ffd33d"/><circle cx="0" cy="0" r="6" fill="#f59a23"/><circle cx="18" cy="-4" r="6" fill="#ffd33d"/></g>',
+tsukiji:'<g class="bob"><path d="M-30 0 Q-6-22 22-6 L36-18 L34 8 L22 4 Q-6 18-30 0Z" fill="#3b7fb8" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M-26 2 Q-6 6 20 2" stroke="#fff" stroke-width="2" fill="none"/><circle cx="-18" cy="-4" r="2.2" fill="#fff" stroke="'+K+'"/></g><rect x="-26" y="14" width="52" height="12" rx="3" fill="#f6d9a8" stroke="'+K+'" stroke-width="1.4"/>',
+odaiba:'<g class="spin"><circle r="26" fill="none" stroke="'+K+'" stroke-width="2"/><path d="M-26 0H26M0-26V26M-18-18L18 18M18-18L-18 18" stroke="'+K+'" stroke-width="1"/><g fill="#f59a23" stroke="'+K+'" stroke-width="1"><circle cx="26" r="4"/><circle cx="-26" r="4"/><circle cy="26" r="4"/><circle cy="-26" r="4"/></g></g><path d="M-12 26L0 0L12 26" fill="none" stroke="'+K+'" stroke-width="2"/>',
+bridge:'<path d="M-44 8Q0-34 44 8" fill="none" stroke="'+K+'" stroke-width="2"/><path d="M-44 14H44" stroke="'+K+'" stroke-width="3"/><path d="M-30 4V14M-15-6V14M0-9V14M15-6V14M30 4V14" stroke="'+K+'" stroke-width="1.2"/><rect x="-46" y="2" width="6" height="18" fill="#e9eef6" stroke="'+K+'" stroke-width="1.4"/><rect x="40" y="2" width="6" height="18" fill="#e9eef6" stroke="'+K+'" stroke-width="1.4"/>',
+castle:'<g stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"><rect x="-26" y="-8" width="52" height="30" fill="#f6e7ef"/><rect x="-8" y="-30" width="16" height="52" fill="#fff"/><path d="M-10-30L0-56L10-30Z" fill="#3b7fb8"/><rect x="-26" y="-22" width="12" height="16" fill="#fff"/><path d="M-28-22L-20-40L-12-22Z" fill="#c2388e"/><rect x="14" y="-22" width="12" height="16" fill="#fff"/><path d="M12-22L20-40L28-22Z" fill="#c2388e"/><path d="M-5 22V8Q0 2 5 8V22Z" fill="#7fb0d8"/></g><g class="twk"><path d="M0-62V-58M-3-60H3" stroke="#ffd33d" stroke-width="2"/></g>',
+kami:'<g stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"><path d="M-30-8H30L24-18H-24Z" fill="#d6402a"/><rect x="-24" y="-8" width="6" height="30" fill="#d6402a"/><rect x="18" y="-8" width="6" height="30" fill="#d6402a"/><rect x="-9" y="-6" width="18" height="30" rx="6" fill="#e8452c"/><path d="M-9 4H9M-9 14H9" stroke="#fff"/></g>',
+marun:'<g stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"><rect x="-34" y="-8" width="68" height="28" fill="#c2653d"/><path d="M-34-8Q-28-26-20-8M20-8Q28-26 34-8" fill="#6f8aa0"/><path d="M-12-8Q0-34 12-8Z" fill="#6f8aa0"/><path d="M-26 2h8M-4 2h8M18 2h8M-26 12h8M-4 12h8M18 12h8" stroke="#ffe29a" stroke-width="3"/></g><g class="twk" fill="#ffd33d"><circle cx="-36" cy="-18" r="2.5"/><circle cx="38" cy="-10" r="2"/><circle cx="2" cy="-40" r="2.5"/></g>',
+tocho:'<g stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"><path d="M-16 22V-38H-8V-46H-4V-38H2V22Z" fill="#9fb3cc"/><path d="M4 22V-30H10V-38H14V-30H20V22Z" fill="#8aa0bd"/><path d="M-12-30h10M-12-20h10M-12-10h10M-12 0h10M8-22h8M8-12h8M8-2h8" stroke="#fff" stroke-width="1.6"/></g>',
+plane:'<path d="M-18 4L18-10L22-6L6 6L2 18L-2 18L-2 8L-12 12L-14 8Z" fill="#fff" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/>',
+tilt:''
+};
+var FUJI='<path d="M-92 0L-30-60Q0-74 30-60L92 0Z" fill="#3b6fa6" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/><path d="M-30-60Q-12-50-6-42L2-52L12-40L20-50Q26-54 30-60Q0-74-30-60Z" fill="#fff" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/>';
+var PAGODA='<g stroke="'+K+'" stroke-width="1.4" stroke-linejoin="round"><rect x="-7" y="-4" width="14" height="14" fill="#fff"/><path d="M-12-4L0-14L12-4Z" fill="#d6402a"/><rect x="-5" y="-16" width="10" height="8" fill="#fff"/><path d="M-9-16L0-25L9-16Z" fill="#d6402a"/><path d="M0-25V-32" /></g>';
+var GALAMT='<path d="M-80 0L-36-46L-14-28L10-60L44-26L60-36L90 0Z" fill="#dbe7f2" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/><path d="M10-60L-2-40L8-46L16-36L26-44Z" fill="#fff" stroke="'+K+'" stroke-width="1"/><path d="M-70-6L30-52" stroke="'+K+'" stroke-width="1.4" stroke-dasharray="3 3"/><rect x="-24" y="-32" width="12" height="9" rx="2" fill="#e8452c" stroke="'+K+'" stroke-width="1.4"/>';
+var LM=[
+{id:"tower",s:"14e",x:262,y:478,a:ART.tower,l:"Tokyo Tower",lx:30,ly:16},
+{id:"shibuya",s:"19e",x:96,y:488,a:ART.shibuya,l:"Shibuya",lx:0,ly:44},
+{id:"meiji",s:"19c",x:62,y:378,a:ART.torii,l:"Meiji Jingu",lx:0,ly:26},
+{id:"ameyoko",s:"21a",x:440,y:140,a:ART.ameyoko,l:"Ameyoko",lx:0,ly:26},
+{id:"asakusa",s:"14c",x:480,y:226,a:ART.kami,l:"Asakusa",lx:-10,ly:36},
+{id:"marun",s:"14g",x:274,y:346,a:ART.marun,l:"Marunouchi",lx:-8,ly:36},
+{id:"tocho",s:"16e",x:48,y:288,a:ART.tocho,l:"Shinjuku",lx:8,ly:36},
+{id:"tsukiji",s:"20a",x:452,y:396,a:ART.tsukiji,l:"Tsukiji",lx:0,ly:42},
+{id:"odaiba",s:"20e",x:470,y:490,a:ART.odaiba,l:"Odaiba",lx:0,ly:48},
+{id:"bridge",s:"20f",x:352,y:536,a:ART.bridge,l:"Rainbow Br.",lx:0,ly:30},
+{id:"plane",s:"14a",x:490,y:44,a:ART.plane,l:"Narita",lx:0,ly:30}
+];
+var SH={"14e":"towerday","19e":"shibuya","15f":"kawaguchi","15b":"kawaguchi","15c":"kawaguchi","15d":"kawaguchi","15e":"kawaguchi","16a":"hero","16b":"hero","16c":"kawaguchi","17b":"gala","17a":"gala","17c":"gala","17d":"gala","18b":"maihama","18a":"maihama","20a":"tsukiji","21a":"ameyoko"};
+var STOPS={};DAYS.forEach(function(D){D.stops.forEach(function(s){s.day=D;STOPS[s.id]=s})});
+function worst(s){var o=["book","unv","tent","ok"];for(var i=0;i<o.length;i++)if(s.s.indexOf(o[i])>=0)return o[i];return"ok"}
+function g(x,y,inner,cls,sc){return '<g class="'+(cls||"")+'" transform="translate('+x+','+y+(sc?') scale('+sc:'')+')">'+inner+'</g>'}
+function build(){
+  var h='';
+  h+='<defs><filter id="wob" x="-10%" y="-10%" width="125%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feOffset in="SourceAlpha" dx="2" dy="3" result="o"/><feFlood flood-color="#243350" flood-opacity=".28"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="d"/></feMerge></filter><radialGradient id="gl"><stop offset="0" stop-color="#ffd33d" stop-opacity=".95"/><stop offset="1" stop-color="#ffd33d" stop-opacity="0"/></radialGradient></defs>';
+  h+='<rect width="520" height="730" fill="#cfe8f1"/>';
+  h+='<path class="land" d="M0 0H520V560Q470 570 430 560Q380 590 330 580Q260 560 200 560Q120 540 0 545Z"/>';
+  /* ทะเล/อ่าว */
+  h+='<path d="M300 600Q380 570 440 570Q520 580 520 620V730H220Q250 650 300 600Z" fill="#b9dcea"/>';
+  /* โซนแรเงา */
+  h+='<g class="zone"><path d="M340 100Q400 80 500 110Q520 190 500 250Q430 270 340 250Q320 160 340 100Z" fill="#e5d7f0"/><path d="M270 260Q340 280 380 300Q390 400 340 410Q280 400 270 340Z" fill="#f3e4c5"/><path d="M30 250Q130 230 190 290Q180 400 200 470Q130 560 40 520Q20 380 30 250Z" fill="#cdeadf"/><path d="M360 380Q440 360 500 420Q520 500 480 560Q380 570 340 500Z" fill="#cfe3f5"/><path d="M200 420Q300 430 320 500Q280 560 200 540Q170 480 200 420Z" fill="#fadcd2"/></g>';
+  h+='<text class="zt" x="350" y="104" fill="#6b4a8a">ย่านเก่า · กินริมทาง</text><text class="zt" x="196" y="270" fill="#8a6a2a" text-anchor="middle">ไฟเมือง</text><text class="zt" x="40" y="244" fill="#2f7a63">เมืองไม่หลับ</text><text class="zt" x="380" y="372" fill="#2e6fa8">ริมอ่าว</text><text class="zt" x="196" y="440" fill="#a8452a">วิวเมือง</text>';
+  /* วง JR */
+  h+='<path d="'+loop([[394,170],[366,322],[338,430],[250,500],[130,480],[98,340],[112,290],[190,180],[330,130]])+'" fill="none" stroke="#8aa3b8" stroke-width="3.5" stroke-dasharray="10 7" opacity=".85"/>';
+  h+='<text x="238" y="206" font-size="12" font-weight="700" fill="#5f7a90" transform="rotate(-12 238 206)">JR วงยามาโนเตะ</text>';
+  /* เส้น Keisei ไป Narita */
+  h+='<path d="M372 150 Q470 130 490 44" fill="none" stroke="#6a7a90" stroke-width="2.6" stroke-dasharray="3 6"/>';
+  /* กล่องนอกโตเกียว */
+  h+='<rect class="inset" x="8" y="8" width="196" height="150" rx="14"/><text class="it" x="18" y="28">GALA Yuzawa · ชิงกันเซ็น ~76 นาที</text>'+g(110,132,GALAMT,"");
+  h+='<rect class="inset" x="8" y="556" width="238" height="166" rx="14"/><text class="it" x="18" y="576">Kawaguchiko · ~2 ชม.</text><path d="M8 700Q70 664 128 676Q200 680 246 696V722H8Z" fill="#9fd0e6" stroke="none"/>'+g(128,650,FUJI,"")+g(222,670,PAGODA,"");
+  h+='<rect class="inset" x="268" y="582" width="244" height="140" rx="14"/><text class="it" x="278" y="602">Maihama · JR ~15 นาที</text>';
+  var stn=[["Ueno",372,150],["Tokyo",350,326],["Shimbashi",322,428],["Harajuku",132,392],["Shinjuku",112,300],["Okachimachi",392,226],["Maihama",316,694],["Echigo-Yuzawa",40,112]],dt='';
+  stn.forEach(function(a){var w=a[0].length*6.4+10;dt+='<g class="stn" transform="translate('+a[1]+','+a[2]+')"><rect x="-'+w/2+'" y="-20" width="'+w+'" height="15" rx="3"/><text text-anchor="middle" y="-9">'+a[0]+'</text></g>'});
+  dt+='<g class="bob" transform="translate(352,506)"><path d="M-9 0H9L6 6H-6Z" fill="#fff" stroke="#243350" stroke-width="1.4"/><path d="M0 0V-10L7-3Z" fill="#e8452c" stroke="#243350" stroke-width="1"/></g><g class="bob" transform="translate(494,548)"><path d="M-9 0H9L6 6H-6Z" fill="#fff" stroke="#243350" stroke-width="1.4"/><path d="M0 0V-10L7-3Z" fill="#3b7fb8" stroke="#243350" stroke-width="1"/></g>';
+  [[150,332],[64,352],[168,480],[40,470],[236,232]].forEach(function(t){dt+='<g transform="translate('+t[0]+','+t[1]+')"><circle r="7" fill="#5fae4a" stroke="#243350" stroke-width="1.3"/><circle cx="6" cy="2" r="5" fill="#4a9a3c" stroke="#243350" stroke-width="1.3"/></g>'});
+  h+='<g class="detail">'+dt+'</g>';
+  /* เส้นรายวัน */
+  var rt='';
+  DAYS.forEach(function(D){
+    var o=(D.d-17.5)*1.5;
+    rt+='<g class="rg" transform="translate('+o+','+o+')"><path class="rt" data-d="'+D.d+'" pathLength="1" d="'+rpath(ptsFor(D),20)+'" stroke="'+COL[D.d]+'"/></g>';
+  });
+  h+=rt;
+  /* landmarks */
+  LM.forEach(function(L){
+    h+='<g class="lm" data-s="'+L.s+'" data-d="'+STOPS[L.s].day.d+'" tabindex="0" role="button" aria-label="'+esc(STOPS[L.s].n)+'" transform="translate('+L.x+','+L.y+')"><circle class="glow" r="40" cy="-8" fill="url(#gl)"/><g class="art">'+L.a+'</g><circle class="ring" r="34"/><g class="lbl" transform="translate('+L.lx+','+L.ly+')"><rect x="-'+(L.l.length*3.7+6)+'" y="-12" width="'+(L.l.length*7.4+12)+'" height="17" rx="5"/><text text-anchor="middle" y="1">'+L.l+'</text></g></g>';
+  });
+  /* Disney */
+  h+='<g class="lm" data-s="18b" data-d="18" tabindex="0" role="button" aria-label="Tokyo Disneyland" transform="translate(412,656)"><circle class="glow" r="40" cy="-8" fill="url(#gl)"/><g class="art">'+ART.castle+'</g><g class="lbl" transform="translate(0,40)"><rect x="-44" y="-12" width="88" height="17" rx="5"/><text text-anchor="middle" y="1">Disneyland</text></g></g>';
+  h+='<g class="lm" data-s="15b" data-d="15" tabindex="0" role="button" aria-label="Kawaguchiko" transform="translate(66,640)"><g class="lbl"><rect x="-44" y="-12" width="88" height="17" rx="5"/><text text-anchor="middle" y="1">Fuji · ทะเลสาบ</text></g></g>';
+  h+='<g class="lm" data-s="17b" data-d="17" tabindex="0" role="button" aria-label="GALA Yuzawa" transform="translate(150,70)"><g class="lbl"><rect x="-34" y="-12" width="68" height="17" rx="5"/><text text-anchor="middle" y="1">กอนโดลา</text></g></g>';
+  /* ปุ่มจุดแวะ ต่อวัน */
+  DAYS.forEach(function(D){
+    var o=(D.d-17.5)*1.5,dg='<g class="dg" data-d="'+D.d+'" transform="translate('+o+','+o+')">';
+    var used=[],labs=[],n=0;
+    D.stops.forEach(function(s){
+      var p=P[s.id];if(!p)return;
+      for(var u=0;u<used.length;u++)if(Math.abs(used[u][0]-p[0])<6&&Math.abs(used[u][1]-p[1])<6)return;
+      used.push(p);n++;
+      var short=s.n.length>17?s.n.slice(0,16)+"…":s.n,left=p[0]>340,wd=Math.min(short.length*6.6+10,170),lx=left?-wd-10:10,ly=-10;
+      for(var t=0;t<6;t++){var hit=false;for(var q=0;q<labs.length;q++){var L=labs[q],ax=p[0]+lx,ay=p[1]+ly;if(ax<L[0]+L[2]&&L[0]<ax+wd&&ay<L[1]+21&&L[1]<ay+21){hit=true;break}}if(!hit)break;ly+=(t%2?-1:1)*(Math.ceil((t+1)/2)*21)}
+      labs.push([p[0]+lx,p[1]+ly,wd]);
+      dg+='<g class="stp" data-s="'+s.id+'" transform="translate('+p[0]+','+p[1]+')"><rect class="sl" x="'+lx+'" y="'+ly+'" width="'+wd+'" height="19" rx="6"/><text class="sn" x="'+(lx+5)+'" y="'+(ly+14)+'">'+esc(short)+'</text><circle class="dot" r="9" style="stroke:'+COL[D.d]+'"/><text class="n" y="4">'+n+'</text><circle r="20" fill="transparent" class="hit"/></g>';
+    });
+    h+=dg+'</g>';
+  });
+  $("#map").innerHTML=h;
+}
+var cur=null,QUIP={14:'ลงเครื่องแบบไม่ได้นอน วันนี้เดินเบา ๆ แล้วไปดูไฟเมือง',15:'บ่ายนี้ขับรอบทะเลสาบ ตามหาฟูจิ',16:'เช้าไปรอฟูจิ ค่ำไปดูไฟชินจูกุ',17:'วันหิมะ ใส่รองเท้ากันลื่นด้วย',18:'วันนี้เป็นเด็กทั้งวัน',19:'ออกสายได้ วันนี้ชิบูย่ายามพลบค่ำ',20:'เดินตลาด ตามรอยหมวกฟาง ปิดด้วยสะพานยามเย็น',21:'เดินตลาดอีกรอบ แล้วกลับบ้าน'};
+function setDay(d){
+  cur=d;var svg=$("#map");svg.classList.toggle("sel",!!d);
+  [].forEach.call(document.querySelectorAll(".rt"),function(e){e.classList.toggle("on",+e.dataset.d===d)});
+  [].forEach.call(document.querySelectorAll(".dg"),function(e){e.classList.toggle("on",+e.dataset.d===d)});
+  [].forEach.call(document.querySelectorAll(".lm"),function(e){e.classList.toggle("off",!!d&&+e.dataset.d!==d)});
+  [].forEach.call(document.querySelectorAll(".chip"),function(e){e.setAttribute("aria-pressed",(e.dataset.d||"")==(d||""))});
+  var D=DAYS.filter(function(x){return x.d===d})[0],st=$("#strip");
+  if(D){st.innerHTML='<h2 style="color:'+COL[d]+'">'+d+' ก.พ. · '+esc(D.title)+'</h2><p><b>ช่วงเด่น</b> '+esc(D.money.n)+'</p><p class="w">'+esc(D.money.time)+'</p><p class="quip">'+esc(QUIP[d])+'</p>';
+    var r=document.querySelector('.rt[data-d="'+d+'"]');if(r&&!RM){r.classList.remove("drawn");void r.getBoundingClientRect();requestAnimationFrame(function(){r.classList.add("drawn")})}
+  }else st.innerHTML='<h2>8 วัน 8 สาย</h2><p class="hint">แตะวันด้านบนเพื่อไล่เส้นทางวันนั้น หรือแตะสถานที่บนแผนที่เพื่อดูรายละเอียด</p>';
+  closeCard();
+  if(window.__gl&&__gl.on)__gl.day(d);else if(window.__fx)__fx.day(d);
+}
+function chips(){
+  var h='<button class="chip all" data-d="" aria-pressed="true">ทั้งหมด</button>';
+  DAYS.forEach(function(D){h+='<button class="chip" data-d="'+D.d+'" style="--c:'+COL[D.d]+'" aria-pressed="false">'+D.d+'<small>'+D.wd.slice(0,3)+'</small></button>'});
+  $("#chips").innerHTML=h;
+  $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(b){if(navigator.vibrate&&!RM)navigator.vibrate(8);setDay(b.dataset.d?+b.dataset.d:null)}};
+}
+function badge(k){return '<span class="bdg '+k+'">'+ST[k]+'</span>'}
+function openCard(id){
+  var s=STOPS[id];if(!s)return;var D=s.day,c=COL[D.d],k=SH[id],cr=k&&CREDITS[k];
+  var b=worst(s),bd=badge(b)+(b==="book"&&s.s.indexOf("unv")>=0?badge("unv"):"");
+  var d=short(s.d);
+  var nav="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(s.q||s.n);
+  $("#card").style.setProperty("--c",c);
+  $("#card").innerHTML=(cr?'<img class="ph" src="img/'+cr.file+'" alt="'+esc(cr.alt)+'">':'')+'<button class="x" aria-label="ปิด">×</button><div class="bd"><p class="tm">'+D.d+' ก.พ. · '+esc(s.t)+'</p><h3>'+esc(s.n)+'</h3><p>'+bd+'</p><p>'+esc(d)+'</p>'+(s.bk?'<p><b>แผนสำรอง</b> '+esc(s.bk)+'</p>':'')+(cr?'<p class="cr">ภาพตัวอย่าง: '+esc(cr.author)+' · '+esc(cr.lic)+' (Wikimedia Commons)</p>':'')+'<div class="act"><a class="btn" target="_blank" rel="noopener" href="'+esc(nav)+'">นำทาง</a><a class="btn g" href="app/index.html#/d/'+D.d+'">แผนวันนี้เต็ม ๆ</a></div></div>';
+  $("#card").classList.add("open");
+  $$(".x",$("#card")).onclick=closeCard;
+  if(cur!==D.d)setDay(D.d),$("#card").classList.add("open");
+}
+function short(t){var w=t.split(' '),o='';for(var i=0;i<w.length;i++){if((o+' '+w[i]).length>76&&o)break;o+=(o?' ':'')+w[i]}return o+(o.length<t.length?' …':'')}
+function $$(s,r){return (r||document).querySelector(s)}
+function closeCard(){$("#card").classList.remove("open")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCard()});
+$("#map").addEventListener("click",function(e){
+  if(window.__fx&&__fx.moved()){return}
+  var t=e.target.closest(".stp,.lm");if(t){if(navigator.vibrate&&!RM)navigator.vibrate(10);openCard(t.dataset.s);return}
+  closeCard();
+});
+$("#map").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var t=e.target.closest&&e.target.closest(".lm");if(t){e.preventDefault();openCard(t.dataset.s)}}});
+build();chips();
+var svg=$("#map"),vb={cx:260,cy:365,z:1},mv=false,ptr={},p0=null,T={h:17},DG={14:17,15:16.5,16:6.5,17:11,18:15,19:16.75,20:17.25,21:10.5},train=null,tw=null;
+gsap.registerPlugin(MotionPathPlugin);
+function applyVB(){var w=520/vb.z,h=730/vb.z,x=Math.max(0,Math.min(520-w,vb.cx-w/2)),y=Math.max(0,Math.min(730-h,vb.cy-h/2));vb.cx=x+w/2;vb.cy=y+h/2;svg.setAttribute("viewBox",x.toFixed(1)+" "+y.toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1));svg.classList.toggle("z2",vb.z>1.5);svg.style.touchAction=vb.z>1.05?"none":"pan-y"}
+function fly(cx,cy,z){gsap.killTweensOf(vb);if(RM){vb.cx=cx;vb.cy=cy;vb.z=z;applyVB();return}gsap.to(vb,{cx:cx,cy:cy,z:z,duration:1.1,ease:"power3.inOut",onUpdate:applyVB})}
+function zoomAt(z,cx,cy){z=Math.max(1,Math.min(3.6,z));var r=svg.getBoundingClientRect(),fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height,w=520/vb.z,h=730/vb.z,px=vb.cx-w/2+fx*w,py=vb.cy-h/2+fy*h;vb.z=z;w=520/z;h=730/z;vb.cx=px-(fx-.5)*w;vb.cy=py-(fy-.5)*h;applyVB()}
+function mid(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
+svg.addEventListener("pointerdown",function(e){ptr[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};mv=false;gsap.killTweensOf(vb);if(Object.keys(ptr).length===2){var m=mid();p0={d:m.d,z:vb.z}}else p0=null;svg.classList.add("moving")});
+window.addEventListener("pointermove",function(e){var p=ptr[e.pointerId];if(!p)return;var n=Object.keys(ptr).length;
+  if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>6)mv=true;
+  if(n===2&&p0){p.x=e.clientX;p.y=e.clientY;var m=mid();zoomAt(p0.z*m.d/p0.d,m.x,m.y);return}
+  if(n===1&&vb.z>1.05){var k=(520/vb.z)/svg.clientWidth;vb.cx-=(e.clientX-p.x)*k;vb.cy-=(e.clientY-p.y)*k;applyVB()}
+  p.x=e.clientX;p.y=e.clientY});
+function up(e){delete ptr[e.pointerId];p0=null;if(!Object.keys(ptr).length){svg.classList.remove("moving");setTimeout(function(){mv=false},60)}}
+window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+svg.addEventListener("wheel",function(e){if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoomAt(vb.z*(e.deltaY<0?1.15:.87),e.clientX,e.clientY)},{passive:false});
+function ctr(){var r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+$("#zi").onclick=function(){var c=ctr();gsap.to(vb,{z:Math.min(3.6,vb.z*1.5),duration:.4,onUpdate:function(){applyVB()}})};
+$("#zo").onclick=function(){gsap.to(vb,{z:Math.max(1,vb.z/1.5),duration:.4,onUpdate:applyVB})};
+$("#zr").onclick=function(){fly(260,365,1)};
+/* เวลาของวัน: สีฟ้า แสงทอง ไฟเมือง */
+var KF=[[6,255,205,160,.32],[8,255,232,200,.10],[12,255,255,255,0],[15,255,240,200,.10],[16.5,255,190,120,.30],[17.5,255,140,90,.40],[18.5,110,90,160,.46],[20,30,40,95,.56],[22,20,30,80,.62]];
+function applyTime(){var h=T.h,a=KF[0],b=KF[KF.length-1];for(var i=0;i<KF.length-1;i++)if(h>=KF[i][0]&&h<=KF[i+1][0]){a=KF[i];b=KF[i+1];break}
+  var t=b[0]===a[0]?0:(h-a[0])/(b[0]-a[0]),c=[1,2,3,4].map(function(j){return a[j]+(b[j]-a[j])*t});
+  $("#tint").style.background="rgba("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+","+c[3].toFixed(3)+")";
+  var night=Math.max(0,Math.min(1,(h-17.5)/1.5));svg.style.setProperty("--night",night);
+  var f=(h-6)/16,sun=$("#sun"),moon=h>=18.5;sun.classList.toggle("moon",moon);
+  var ff=moon?(h-18.5)/3.5:(h-6)/12.5,W=$(".mapw").clientWidth-30;sun.style.transform="translate("+(10+Math.max(0,Math.min(1,ff))*W)+"px,"+(14+Math.pow(2*Math.max(0,Math.min(1,ff))-1,2)*34)+"px)";
+  var hh=Math.floor(h),mm=Math.round((h-hh)*60);$("#tl").textContent="เวลา "+hh+":"+(mm<10?"0":"")+mm+(h>=16.25&&h<=18?" · ช่วงทอง":h>=18.5?" · ไฟเมืองติด":"");$("#tm").value=h;if(window.__gl&&__gl.on)__gl.time(h)}
+$("#tm").addEventListener("input",function(){gsap.killTweensOf(T);T.h=+this.value;applyTime()});
+function toHour(h){gsap.killTweensOf(T);if(RM){T.h=h;applyTime();return}gsap.to(T,{h:h,duration:1.8,ease:"power2.inOut",onUpdate:applyTime})}
+function setTrain(d){if(tw){tw.kill();tw=null}if(train){train.remove();train=null}if(!d||RM)return;var r=document.querySelector('.rt[data-d="'+d+'"]');if(!r)return;
+  train=document.createElementNS(NS,"g");train.innerHTML='<rect x="-10" y="-5" width="20" height="10" rx="4" fill="'+COL[d]+'" stroke="#243350" stroke-width="1.8"/><rect x="-6" y="-2.5" width="4" height="3.5" fill="#fff"/><rect x="0" y="-2.5" width="4" height="3.5" fill="#fff"/>';train.style.pointerEvents="none";r.parentNode.appendChild(train);
+  tw=gsap.to(train,{motionPath:{path:r,align:r,alignOrigin:[.5,.5],autoRotate:true},duration:9,delay:1.4,ease:"sine.inOut",repeat:-1,repeatDelay:1.2})}
+function bounds(D){var xs=[],ys=[];D.stops.forEach(function(s){var p=P[s.id];if(p){xs.push(p[0]);ys.push(p[1])}});return[Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)]}
+var DZ={15:[130,664,1.75],16:[130,664,1.75],17:[100,80,1.75],18:[400,660,1.9]};
+window.__fx={moved:function(){return mv},day:function(d){setTrain(d);if(!d){fly(260,365,1);return}toHour(DG[d]);if(DZ[d]){fly(DZ[d][0],DZ[d][1],DZ[d][2]);return}var b=bounds(DAYS.filter(function(x){return x.d===d})[0]),w=b[2]-b[0]+130,h=b[3]-b[1]+130,z=Math.max(1,Math.min(2.6,Math.min(520/w,730/h)));fly((b[0]+b[2])/2,(b[1]+b[3])/2,z)},hour:toHour};
+applyVB();applyTime();
+/* เปิดเรื่อง: ไล่วาดสาย 14→21 ทีละวัน */
+var rts=[].slice.call(document.querySelectorAll(".rt"));
+rts.forEach(function(r,i){if(RM){r.classList.add("drawn");return}setTimeout(function(){r.classList.add("drawn")},300+i*380)});
+setDay(null);if(!RM){T.h=6;applyTime();toHour(17)}
+window.__home={setDay:setDay,openCard:openCard,STOPS:STOPS,COL:COL,ART:ART,FUJI:FUJI,GALAMT:GALAMT,PAGODA:PAGODA,DG:DG,T:T,RM:RM,QUIP:QUIP,short:short};
+})();
+</script>
+<script src="gl.js" defer></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(function(){})</script>
 </body>
 </html>

@@ -78,14 +78,10 @@ function stBadges(s){
 }
 
 /* ---------- ภาพ ---------- */
-function photo(k,cls){var c=CREDITS[k];if(!c)return"";return'<img class="'+(cls||"")+'" src="img/'+c.file+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'" decoding="async">'}
+function photo(k,cls){var c=CREDITS[k];if(!c)return"";return'<img class="'+(cls||"")+'" src="../img/'+c.file+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'" decoding="async">'}
 function credit(k){var c=CREDITS[k];return c?esc(c.author)+" · "+esc(c.lic):""}
 
 /* ---------- หน้าภาพรวม ---------- */
-function nextDinner(ms){
-  for(var i=0;i<FLAT.length;i++){var s=FLAT[i];if(s.food&&s.h>="18:00"&&s.ts>ms-3600e3)return s}
-  return null;
-}
 function viewHome(){
   var ms=nowMs(),ph=phase(ms),h="";
   var dayNow=dayOf(ms),tmr=null;
@@ -101,13 +97,6 @@ function viewHome(){
     h+='<section class="blk"><h2>'+(ph==="before"?"วันแรก":"พรุ่งนี้")+' · '+tmr.d+' ก.พ. '+esc(tmr.wd)+'</h2><p class="lede">'+esc(tmr.title)+'</p><ol class="mini">';
     tmr.stops.slice(0,4).forEach(function(s){h+='<li><time>'+esc(s.t)+'</time> '+esc(s.n)+'</li>'});
     h+='</ol><a class="btn" href="#/d/'+tmr.d+'">ดูแผนวันนี้เต็ม ๆ</a></section>';
-  }
-  var dn=nextDinner(ms);
-  if(dn){
-    h+='<section class="blk dn"><h2>มื้อเย็นถัดไป</h2><p class="lede">'+dn.day.d+' ก.พ. · '+esc(dn.t)+' · '+esc(dn.n)+'</p>';
-    h+='<p class="addr">'+(dn.a?esc(dn.a):'<span class="warn">ที่อยู่ร้านยังไม่ยืนยัน รอ Japan Food Scout</span>')+'</p>';
-    if(dn.food&&dn.food.length)h+='<p class="fine">ตัวเลือก: '+dn.food.map(function(f){return esc(f.n)}).join(" · ")+'</p>';
-    h+='<div class="act"><a class="btn" target="_blank" rel="noopener" href="'+esc(navUrl(dn))+'">นำทาง</a><button class="btn ghost" data-copy="'+esc(dn.a||dn.q)+'">คัดลอก'+(dn.a?"ที่อยู่":"ชื่อร้าน")+'</button></div></section>';
   }
   var nb=nextBooking(ms);
   if(nb)h+='<section class="blk"><h2>ต้องลงมือถัดไป</h2><p class="lede">'+esc(nb.t)+'</p><p class="fine">'+esc(nb.lbl)+' '+badge(nb.s)+'</p><a class="btn ghost" href="#/book">ดูรายการจองทั้งหมด</a></section>';
@@ -149,7 +138,6 @@ function viewDay(n){
 function stopDetail(s){
   var h='<p class="dt">'+esc(s.d)+'</p>';
   if(s.a)h+='<p class="addr">'+esc(s.a)+'</p>';
-  if(s.food&&s.food.length){h+='<ul class="fd">';s.food.forEach(function(f){h+='<li><b>'+esc(f.n)+'</b> '+esc(f.x||"")+'</li>'});h+='</ul><p class="fine">ชื่อร้านเป็นตัวเลือกที่ยังไม่ตรวจสอบ ที่อยู่รอ Japan Food Scout</p>'}
   if(s.bk)h+='<p class="bk"><b>แผนสำรอง</b> '+esc(s.bk)+'</p>';
   var notes=LS.get("notes",{});
   h+='<div class="act"><a class="btn" target="_blank" rel="noopener" href="'+esc(navUrl(s))+'">นำทาง</a><button class="btn ghost" data-copy="'+esc(s.a||s.q||s.n)+'">คัดลอก'+(s.a?'ที่อยู่':'ชื่อสถานที่')+'</button><button class="btn ghost" data-map="'+s.id+'">ดูบนแผนที่</button></div>';
@@ -188,9 +176,9 @@ function initSvgMap(D,sel){
 }
 function initGl(D){
   var box=$("#gl");if(!box||!navigator.onLine)return;
-  loadScript("vendor/maplibre-gl.js",function(){
+  loadScript("../vendor/maplibre-gl.js",function(){
     if(!window.maplibregl||!box.isConnected)return;
-    var css=document.createElement("link");css.rel="stylesheet";css.href="vendor/maplibre-gl.css";document.head.appendChild(css);
+    var css=document.createElement("link");css.rel="stylesheet";css.href="../vendor/maplibre-gl.css";document.head.appendChild(css);
     var b=bounds(D),map;
     try{
       map=new maplibregl.Map({container:box,style:"https://tiles.openfreemap.org/styles/positron",bounds:[[b[1],b[0]],[b[3],b[2]]],fitBoundsOptions:{padding:40,maxZoom:14},attributionControl:{compact:true,customAttribution:""},cooperativeGestures:true});
@@ -258,7 +246,7 @@ function calcPass(){
 function viewCredits(){
   var h='<section class="blk"><h1>เครดิต</h1><h2>ภาพถ่าย</h2><ul class="cr">';
   Object.keys(CREDITS).forEach(function(k){var c=CREDITS[k];h+='<li><a href="'+esc(c.page)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a> โดย '+esc(c.author)+' · '+esc(c.lic)+' (Wikimedia Commons) ปรับโทนสี/ขนาดแล้ว</li>'});
-  h+='</ul><p class="fine">ภาพเป็นตัวอย่างสถานที่ ถ่ายต่างปี/ต่างฤดู ไม่ใช่ภาพของทริปนี้</p><h2>แผนที่</h2><p class="fine">แผนที่หลัก: © OpenFreeMap, OpenMapTiles, ข้อมูล © ผู้ร่วมสร้าง OpenStreetMap (ODbL) · MapLibre GL JS (BSD-3-Clause) · แผนที่วาดออฟไลน์จากเส้นชายฝั่ง Natural Earth (สาธารณสมบัติ) · ฟอนต์ Noto (SIL OFL) · ตำแหน่งบนแผนที่เป็นค่าประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่</p></section>';
+  h+='</ul><p class="fine">ภาพเป็นตัวอย่างสถานที่ ถ่ายต่างปี/ต่างฤดู ไม่ใช่ภาพของทริปนี้</p><h2>แผนที่</h2><p class="fine">แผนที่หลัก: © OpenFreeMap, OpenMapTiles, ข้อมูล © ผู้ร่วมสร้าง OpenStreetMap (ODbL) · MapLibre GL JS (BSD-3-Clause) · ภูมิประเทศ 3 มิติ: AWS Terrain Tiles (Mapzen, NASA SRTM, GMTED) · GSAP (GreenSock Standard "no charge" license) · แผนที่วาดออฟไลน์จากเส้นชายฝั่ง Natural Earth (สาธารณสมบัติ) · ฟอนต์ Noto (SIL OFL) · ตำแหน่งบนแผนที่เป็นค่าประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่</p></section>';
   return h;
 }
 
@@ -320,9 +308,9 @@ function netChip(){var c=$("#net"),on=navigator.onLine;c.textContent=on?(c.datas
 function offStatus(){var el=$("#offs");if(!el)return;el.textContent=$("#net").dataset.ready?"บันทึกแผน แผนที่วาด ภาพ และฟอนต์ไว้ในเครื่องแล้ว ใช้ได้แม้ไม่มีสัญญาณ (แผนที่ละเอียดต้องออนไลน์ ถ้าไม่มีสัญญาณจะใช้แผนที่วาดแทน) บนมือถือ เลือก 'เพิ่มไปยังหน้าจอหลัก' เพื่อติดตั้ง":"ยังไม่ได้บันทึกไว้ใช้ออฟไลน์ (ต้องเปิดผ่านเว็บ https ก่อนหนึ่งครั้ง)"}
 window.addEventListener("online",netChip);window.addEventListener("offline",netChip);
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
-  navigator.serviceWorker.register("sw.js").catch(function(){});
+  navigator.serviceWorker.register("../sw.js").catch(function(){});
   navigator.serviceWorker.ready.then(function(){
-    return caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("t27-pre")===0})[0];return k&&caches.open(k).then(function(c){return c.match("index.html")||c.match("./")})})
+    return caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("home-pre")===0})[0];return k&&caches.open(k).then(function(c){return c.match("index.html")||c.match("./")})})
   }).then(function(r){if(r){$("#net").dataset.ready="1";netChip();offStatus()}}).catch(function(){});
   navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="ready"){$("#net").dataset.ready="1";netChip();offStatus()}});
 }
