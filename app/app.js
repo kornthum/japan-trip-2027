@@ -66,7 +66,7 @@ function stopLine(s){var h='';
   var d=String(s.d||"");var first=d.split(/[.。!]\s/)[0]||d;if(first.length>150)first=first.slice(0,147)+"…";
   if(first)h+='<p class="dd">'+esc(first)+'</p>';
   return h}
-function ico(s,sz){return V9.tile(V9.iconFor(s),sz||40)}
+function ico(s,sz){return V9.stopIcon(s,sz||40)}
 function hopTxt(s){return s&&s.go&&(s.go.m||s.go.min)?esc(s.go.m||"")+(s.go.min?' · ~'+esc(s.go.min)+' นาที':''):''}
 function dayCover(D,txt){return'<section class="cov9">'+V9.cover(D.d)+'<div class="cvt">'+txt+'</div></section>'}
 function viewToday(){
@@ -86,7 +86,7 @@ function viewToday(){
     if(D)h+=dayCover(D,'<small>วันที่ '+(DAYS.indexOf(D)+1)+' จาก '+DAYS.length+' · '+esc(D.wd)+' '+D.d+' ก.พ.</small><h1>'+esc(D.title)+'</h1>');
     else h+='<div class="td-hd"><small>ระหว่างทริป</small><h1>ระหว่างทริป</h1></div>';
     if(n){
-      h+='<div class="c hot"><div class="k">ถัดไป · '+(n.ts>ms?'อีก '+fmtDur(n.ts-ms):'ถึงเวลาแล้ว')+'</div><div class="nx9">'+ico(n,56)+'<div class="dd9"><h2>'+esc(n.n)+'</h2><div class="t">'+esc(n.t)+(n.day!==D?' · '+n.day.d+' ก.พ.':'')+'</div></div></div>'+(hopTxt(n)?'<div class="go9"><b>ไปยังไง</b> '+hopTxt(n)+'</div>':'')+
+      h+='<div class="c hot" style="--dc:'+(V9.COL[n.day.d]||"#b52c6b")+'"><div class="k">ถัดไป · '+(n.ts>ms?'อีก '+fmtDur(n.ts-ms):'ถึงเวลาแล้ว')+'</div><div class="nx9">'+ico(n,56)+'<div class="dd9"><h2>'+esc(n.n)+'</h2><div class="t">'+esc(n.t)+(n.day!==D?' · '+n.day.d+' ก.พ.':'')+'</div></div></div>'+(hopTxt(n)?'<div class="go9"><b>ไปยังไง</b> '+hopTxt(n)+'</div>':'')+
         (function(){var m=V9.mini(c&&c.day===n.day?c:null,n);return m?'<a class="mlink" href="../index.html?d='+n.day.d+'">'+m+'<span>ดูแผนที่เต็ม ›</span></a>':''})()+
         '<div class="row2"><a class="btn" href="'+esc(navUrl(n))+'" target="_blank" rel="noopener">นำทาง</a><a class="btn ghost" href="#/d/'+n.day.d+'">ดูในแผน</a></div></div>';
       if(n2)h+='<div class="c"><div class="k q">ต่อจากนั้น</div><div class="nx9">'+ico(n2,44)+'<div class="dd9"><h3>'+esc(n2.n)+' '+stBadges(n2)+'</h3><div class="t">'+esc(n2.t)+(n2.day!==n.day?' · '+n2.day.d+' ก.พ.':'')+'</div></div></div></div>';
