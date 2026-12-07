@@ -1,0 +1,28 @@
+/* หน้าแผนที่ (index.html): คงภาพวาดมือไว้ เปลี่ยนเปลือกรอบแผนที่ */
+:root{--ink:#2a2138;--paper:#fbf8f9}
+.title{padding:20px 16px 2px;align-items:flex-end;justify-content:space-between;flex-wrap:nowrap}
+.title h1{margin:0;font:700 1.9rem/1.1 "Anuphan",sans-serif}
+.title small{margin-left:0;color:var(--sa-mute);font-size:.8rem}
+.chips{padding:12px 16px 8px;gap:8px}
+.chip{border:0!important;background:var(--sa-card);box-shadow:var(--sa-sh);height:52px;min-width:52px;border-radius:18px;font-weight:700;position:relative}
+.chip::after{content:"";position:absolute;bottom:6px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.chip small{color:var(--sa-mute);margin-bottom:5px}
+.chip[aria-pressed=true]{background:var(--sa-act)!important;color:#fff}
+.chip[aria-pressed=true] small{color:#fff}.chip[aria-pressed=true]::after{background:#fff}
+.chip.all{padding:0 16px}
+.strip{margin:6px 12px;padding:14px 16px;background:var(--sa-card);border-radius:24px;box-shadow:var(--sa-sh);min-height:0}
+.strip h2{font:700 1.2rem/1.3 "Anuphan",sans-serif}
+.strip p,.strip .hint{color:var(--sa-mute);font-size:.86rem}.strip .w{color:#8f1f52}
+.tmw{margin:10px 16px 8px}.tmw label{color:var(--sa-mute);font-weight:600}.tmw input{accent-color:var(--sa-act)}
+.zb button{border:0;border-radius:50%;background:#fff;box-shadow:var(--sa-sh);font-weight:600;color:var(--sa-ink)}
+.sbt button{border:0;border-radius:999px;background:#fff;box-shadow:var(--sa-sh);font-weight:600;color:var(--sa-ink)}
+.sbt button.go{background:var(--c);color:#fff}.sbt button[aria-pressed=true]{background:var(--sa-act);color:#fff}
+.mapw{margin:0 12px;border:0;border-radius:28px;box-shadow:var(--sa-float)}
+#cap{border:0;box-shadow:var(--sa-sh);border-radius:16px}
+.legend,.fine{color:var(--sa-mute)}
+.card{border:0;border-radius:28px;box-shadow:var(--sa-float);bottom:calc(84px + env(safe-area-inset-bottom));overflow:hidden}
+.card h3{font:700 1.18rem/1.3 "Anuphan",sans-serif}
+.card .x{border:0;box-shadow:var(--sa-sh)}
+.btn{border:0;border-radius:999px;background:var(--sa-act);color:#fff;font-weight:600}
+.btn.g{background:var(--sa-acc);color:#8f1f52}
+.lbl rect{stroke-width:1.2}

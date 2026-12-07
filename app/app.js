@@ -25,42 +25,25 @@ function fmtDur(ms){var m=Math.max(0,Math.round(ms/60000));var d=Math.floor(m/14
 function navUrl(s){return"https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(s.q||s.n)}
 function worst(s){var o=["book","unv","tent","ok"];for(var i=0;i<o.length;i++)if(s.s.indexOf(o[i])>=0)return o[i];return"ok"}
 
-/* ---------- โหมด ---------- */
-var mode=LS.get("mode",null);
-function applyMode(){var m=mode||(phase()==="during"?"trip":"plan");document.body.classList.toggle("trip",m==="trip");$("#mPlan").setAttribute("aria-pressed",m==="plan");$("#mTrip").setAttribute("aria-pressed",m==="trip");return m}
-$("#mPlan").onclick=function(){mode="plan";LS.set("mode",mode);applyMode();route()};
-$("#mTrip").onclick=function(){mode="trip";LS.set("mode",mode);applyMode();route()};
+/* ---------- โหมด: อัตโนมัติ (ระหว่างทริป = ตัวใหญ่ ซ่อนภาพ) ---------- */
+function applyMode(){document.body.classList.toggle("trip",phase()==="during")}
 function isTrip(){return document.body.classList.contains("trip")}
 
 /* ---------- แท็บ ---------- */
 function buildTabs(){
-  var h='<a href="#/" data-r="/">ภาพรวม</a>';
+  var h="";
   DAYS.forEach(function(D){h+='<a href="#/d/'+D.d+'" data-r="/d/'+D.d+'"><b>'+D.d+'</b><i>'+D.wd.slice(0,3)+'</i></a>'});
-  h+='<a href="#/book" data-r="/book">จอง</a><a href="#/tools" data-r="/tools">เครื่องมือ</a>';
   $("#tabs").innerHTML=h;
 }
-function markTab(r){var a=$("#tabs").querySelectorAll("a");for(var i=0;i<a.length;i++){var on=a[i].getAttribute("data-r")===r;if(on){a[i].setAttribute("aria-current","page");try{a[i].scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else a[i].removeAttribute("aria-current")}}
+function markTab(r){
+  var onDay=r.indexOf("/d/")===0;$("#tabs").hidden=!onDay;
+  var a=$("#tabs").querySelectorAll("a");for(var i=0;i<a.length;i++){var on=a[i].getAttribute("data-r")===r;if(on){a[i].setAttribute("aria-current","page");try{a[i].scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else a[i].removeAttribute("aria-current")}
+  var t=r==="/tools"?"tools":(r==="/trip"||onDay||r==="/book"||r==="/credits")?"trip":"today";
+  var d=document.querySelectorAll("#dock a");for(var k=0;k<d.length;k++){if(d[k].getAttribute("data-t")===t)d[k].setAttribute("aria-current","page");else d[k].removeAttribute("aria-current")}
+}
 
 /* ---------- แถบ ตอนนี้/ถัดไป ---------- */
-function renderNow(){
-  var el=$("#now"),ms=nowMs(),ph=phase(ms),h="";
-  if(ph==="before"){
-    var left=TRIP_START-ms, fo=Date.parse(FLIGHT_OUT)-ms;
-    var t=fo>0?"อีก "+fmtDur(fo)+" ถึงเที่ยวบิน ZG052":"อยู่ระหว่างเดินทางไปนาริตะ";
-    h='<div class="now-t"><small>ก่อนออกเดินทาง</small><b>'+esc(t)+'</b></div><a class="go sec" href="#/book">รายการจอง</a>';
-  }else if(ph==="after"){
-    h='<div class="now-t"><small>จบทริป</small><b>ขอบคุณที่ไปด้วยกัน ขอให้ถึงบ้านโดยสวัสดิภาพ</b></div><a class="go sec" href="#/">ดูย้อนหลัง</a>';
-  }else{
-    var cn=curNext(ms),c=cn.c,n=cn.n;
-    var tgt=n||c;
-    h='<div class="now-t">'+
-      (c?'<small>ตอนนี้ · '+esc(c.t)+'</small><b>'+esc(c.n)+'</b>':'<small>ตอนนี้</small><b>ยังไม่เริ่มกำหนดการ</b>')+
-      (n?'<span class="nx">ถัดไป '+esc(n.t)+' · '+esc(n.n)+(n.go&&n.go.min?' · '+esc(n.go.m)+' ~'+esc(n.go.min)+' นาที':'')+'</span>':'')+
-      '</div>'+(tgt?'<a class="go" href="'+esc(navUrl(tgt))+'" target="_blank" rel="noopener">นำทาง</a>':'');
-  }
-  el.innerHTML=h;
-  var inner=el.firstElementChild; document.body.style.setProperty("--nowh",el.offsetHeight+"px");
-}
+function renderNow(){}
 
 /* ---------- ป้ายสถานะ ---------- */
 function badge(k,full){
@@ -68,46 +51,61 @@ function badge(k,full){
   return'<span class="bd '+k+'">'+ST[k]+'</span>';
 }
 function stBadges(s){
-  var w=worst(s),out="";
-  if(w==="book")out+=badge("book");
-  else if(w==="unv")out+=badge("unv");
-  else if(w==="tent")out+='<span class="bd tent">'+ST.tent+'</span>';
-  else out+=badge("ok");
-  if(w==="book"&&s.s.indexOf("unv")>=0)out+=badge("unv");
-  return out;
+  var w=worst(s);
+  if(w==="book")return badge("book");
+  if(s.s.indexOf("unv")>=0)return'<span class="bd unv">เช็กก่อนไป</span>';
+  return"";
 }
+function stLine(s){var o=[];s.s.forEach(function(k){if(ST[k])o.push(ST[k])});return o.length?'<p class="fine">สถานะ: '+esc(o.join(" · "))+'</p>':""}
 
 /* ---------- ภาพ ---------- */
 function photo(k,cls){var c=CREDITS[k];if(!c)return"";return'<img class="'+(cls||"")+'" src="../img/'+c.file+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'" decoding="async">'}
 function credit(k){var c=CREDITS[k];return c?esc(c.author)+" · "+esc(c.lic):""}
 
-/* ---------- หน้าภาพรวม ---------- */
-function viewHome(){
-  var ms=nowMs(),ph=phase(ms),h="";
-  var dayNow=dayOf(ms),tmr=null;
-  if(ph==="before")tmr=DAYS[0];
-  else if(ph==="during"){var k=dstr(jst(ms+86400e3));DAYS.forEach(function(D){if(D.date===k)tmr=D})}
-  if(isTrip()&&ph==="during"&&dayNow){location.replace("#/d/"+dayNow.d);return null}
-  h+='<section class="hero"><div class="hero-ph">'+photo("hero","")+'</div><div class="hero-tx"><p class="kick">13–21 ก.พ. 2027</p><h1>ญี่ปุ่น<br>หน้าหนาว</h1>';
-  if(ph==="before"){var fo=Date.parse(FLIGHT_OUT)-ms;h+='<p class="cnt" id="cnt">'+(fo>0?fmtDur(fo):"บินแล้ว")+'</p><p class="cap">ถึงเที่ยวบิน ZG052 · 13 ก.พ. 23:45 เวลาไทย</p>'}
-  else if(ph==="during")h+='<p class="cnt">'+(dayNow?"วันที่ "+(DAYS.indexOf(dayNow)+1)+" ของทริป":"ระหว่างทริป")+'</p>';
-  else h+='<p class="cnt">จบทริปแล้ว</p><p class="cap">ขอบคุณที่ไปด้วยกัน</p>';
-  h+='</div><p class="pc">ภาพ '+credit("hero")+'</p></section>';
-  if(tmr){
-    h+='<section class="blk"><h2>'+(ph==="before"?"วันแรก":"พรุ่งนี้")+' · '+tmr.d+' ก.พ. '+esc(tmr.wd)+'</h2><p class="lede">'+esc(tmr.title)+'</p><ol class="mini">';
-    tmr.stops.slice(0,4).forEach(function(s){h+='<li><time>'+esc(s.t)+'</time> '+esc(s.n)+'</li>'});
-    h+='</ol><a class="btn" href="#/d/'+tmr.d+'">ดูแผนวันนี้เต็ม ๆ</a></section>';
+/* ---------- หน้าวันนี้ (หน้าแรก) ---------- */
+function stopLine(s){var h='';
+  if(s.go&&(s.go.m||s.go.min))h+='<p class="go-l"><b>เดินทาง</b> '+esc(s.go.m||"")+(s.go.min?' · ~'+esc(s.go.min)+' นาที':'')+'</p>';
+  var d=String(s.d||"");var first=d.split(/[.。!]\s/)[0]||d;if(first.length>150)first=first.slice(0,147)+"…";
+  if(first)h+='<p class="dd">'+esc(first)+'</p>';
+  return h}
+function viewToday(){
+  var ms=nowMs(),ph=phase(ms),h='<div class="td">';
+  if(ph==="before"){
+    var fo=Date.parse(FLIGHT_OUT)-ms,D0=DAYS[0],nb=nextBooking(ms);
+    h+='<section class="hero"><div class="hero-ph">'+photo("hero","")+'</div><div class="hero-tx"><p class="kick">13–21 ก.พ. 2027</p><h1>ญี่ปุ่น<br>หน้าหนาว</h1><p class="cnt" id="cnt">'+(fo>0?fmtDur(fo):"บินแล้ว")+'</p><p class="cap">ถึงเที่ยวบิน ZG052 · 13 ก.พ. 23:45 เวลาไทย</p></div><p class="pc">ภาพ '+credit("hero")+'</p></section>';
+    if(nb)h+='<div class="c hot"><div class="k">ต้องลงมือถัดไป · '+esc(nb.lbl)+'</div><h2>'+esc(nb.t)+'</h2>'+(nb.x?'<div class="t">'+esc(nb.x)+'</div>':'')+'<div class="row2"><a class="btn" href="#/book">ดูรายการจอง</a></div></div>';
+    h+='<div class="c"><div class="k q">วันแรก · '+D0.d+' ก.พ. '+esc(D0.wd)+'</div><h2>'+esc(D0.title)+'</h2><ul class="tl">';
+    D0.stops.slice(0,4).forEach(function(s){h+='<li><span class="t">'+esc(s.t)+'</span><span>'+esc(s.n)+'</span></li>'});
+    h+='</ul><div class="row2"><a class="btn ghost" href="#/d/14">ดูแผนวันนี้เต็ม ๆ</a><a class="btn ghost" href="#/trip">ทั้งทริป</a></div></div>';
+  }else if(ph==="after"){
+    h+='<div class="td-hd"><small>จบทริป</small><h1>ขอบคุณที่ไปด้วยกัน</h1></div><div class="c"><p>ขอให้ถึงบ้านโดยสวัสดิภาพ ดูแผนย้อนหลังได้ที่แท็บทริป</p><div class="row2"><a class="btn" href="#/trip">ดูทริปย้อนหลัง</a></div></div>';
+  }else{
+    var D=dayOf(ms),cn=curNext(ms),c=cn.c,n=cn.n,n2=null;
+    if(n){var ix=FLAT.indexOf(n);n2=FLAT[ix+1]||null}
+    h+='<div class="td-hd"><small>'+(D?'วันที่ '+(DAYS.indexOf(D)+1)+' จาก '+DAYS.length+' · '+esc(D.wd)+' '+D.d+' ก.พ.':'ระหว่างทริป')+'</small><h1>'+esc(D?D.title:"ระหว่างทริป")+'</h1></div>';
+    if(n){
+      h+='<div class="c hot"><div class="k">ถัดไป · '+(n.ts>ms?'อีก '+fmtDur(n.ts-ms):'ถึงเวลาแล้ว')+'</div><h2>'+esc(n.n)+'</h2><div class="t">'+esc(n.t)+(n.day!==D?' · '+n.day.d+' ก.พ.':'')+'</div>'+stopLine(n)+
+        '<div class="row2"><a class="btn" href="'+esc(navUrl(n))+'" target="_blank" rel="noopener">นำทาง</a><a class="btn ghost" href="#/d/'+n.day.d+'">ดูในแผน</a></div></div>';
+      if(n2)h+='<div class="c"><div class="k q">ต่อจากนั้น</div><h3>'+esc(n2.n)+' '+stBadges(n2)+'</h3><div class="t">'+esc(n2.t)+(n2.day!==n.day?' · '+n2.day.d+' ก.พ.':'')+'</div></div>';
+    }else h+='<div class="c"><p>ไม่มีกำหนดการถัดไปแล้ว</p></div>';
+    if(D){h+='<div class="c"><div class="k q">ทั้งวัน</div><ul class="tl">';
+      D.stops.forEach(function(s){var cls=c&&s.ts<c.ts?"done":(c&&s===c?"cur":"");h+='<li class="'+cls+'"><span class="t">'+esc(s.t)+'</span><span>'+esc(s.n)+'</span></li>'});
+      h+='</ul><div class="row2"><a class="btn ghost" href="#/d/'+D.d+'">ดูแผนวันนี้เต็ม ๆ</a></div></div>'}
   }
-  var nb=nextBooking(ms);
-  if(nb)h+='<section class="blk"><h2>ต้องลงมือถัดไป</h2><p class="lede">'+esc(nb.t)+'</p><p class="fine">'+esc(nb.lbl)+' '+badge(nb.s)+'</p><a class="btn ghost" href="#/book">ดูรายการจองทั้งหมด</a></section>';
-  h+='<section class="blk"><h2>เจ็ดวัน เจ็ดช่วงเวลา</h2><ol class="days">';
+  return h+'</div>';
+}
+
+/* ---------- แท็บทริป ---------- */
+function viewTrip(){
+  var ms=nowMs(),done=LS.get("bk",{}),nb=nextBooking(ms),n=0;BOOKINGS.forEach(function(b){if(done[b.id])n++});
+  var h='<div class="td"><div class="td-hd"><small>13–21 ก.พ. 2027</small><h1>ทริป 8 วัน</h1></div><div class="c"><ol class="days">';
   DAYS.forEach(function(D){h+='<li><a href="#/d/'+D.d+'"><span class="n">'+D.d+'</span><span class="t"><b>'+esc(D.title)+'</b><small>'+esc(D.wd)+' · '+esc(D.money.n)+'</small></span></a></li>'});
-  h+='</ol></section>';
-  h+='<section class="blk"><h2>ที่ยืนยันแล้ว</h2><dl class="fl"><div><dt>ขาไป</dt><dd><b>ZG052</b> BKK → NRT · 13 ก.พ. 23:45 → 14 ก.พ. 07:30</dd></div><div><dt>ขากลับ</dt><dd><b>ZG051</b> NRT → BKK · 21 ก.พ. 17:00 → 22:15</dd></div>';
+  h+='</ol></div>';
+  h+='<div class="c"><div class="k">รายการจอง · ทำแล้ว '+n+'/'+BOOKINGS.length+'</div>'+(nb?'<h3>ถัดไป: '+esc(nb.t)+'</h3><div class="t">'+esc(nb.lbl)+'</div>':'<h3>ไม่มีรายการค้าง</h3>')+'<div class="row2"><a class="btn" href="#/book">เปิดรายการจอง</a></div></div>';
+  h+='<div class="c"><div class="k q">ที่ยืนยันแล้ว</div><dl class="fl"><div><dt>ขาไป</dt><dd><b>ZG052</b> BKK → NRT · 13 ก.พ. 23:45 → 14 ก.พ. 07:30</dd></div><div><dt>ขากลับ</dt><dd><b>ZG051</b> NRT → BKK · 21 ก.พ. 17:00 → 22:15</dd></div>';
   ["okachimachi","noborisaka","ueno"].forEach(function(k,i){var H=HOTELS[k];h+='<div><dt>'+["14–15 ก.พ.","15–16 ก.พ.","16–21 ก.พ."][i]+'</dt><dd><b>'+esc(H.n)+'</b><br><span class="fine">'+esc(H.a)+'</span></dd></div>'});
-  h+='</dl><p class="fine">'+badge("ok")+' เที่ยวบินและที่พัก · ราคาและเวลาอื่นเป็นค่าประมาณ ไม่มีเลขจองหรือข้อมูลส่วนตัวบนหน้านี้</p></section>';
-  h+='<p class="foot"><a href="#/credits">เครดิตภาพและแผนที่</a></p>';
-  return h;
+  h+='</dl><p class="fine">เที่ยวบินและที่พักยืนยันแล้ว · ราคาและเวลาอื่นเป็นค่าประมาณ ไม่มีเลขจองหรือข้อมูลส่วนตัวบนหน้านี้</p></div>';
+  return h+'<p class="foot"><a href="#/credits">เครดิตภาพและแผนที่</a></p></div>';
 }
 function nextBooking(ms){var done=LS.get("bk",{});for(var i=0;i<BOOKINGS.length;i++){var b=BOOKINGS[i];if(!done[b.id]&&Date.parse(b.at)>ms-86400e3*3)return b}return null}
 
@@ -136,7 +134,7 @@ function viewDay(n){
   return h;
 }
 function stopDetail(s){
-  var h='<p class="dt">'+esc(s.d)+'</p>';
+  var h='<p class="dt">'+esc(s.d)+'</p>'+stLine(s);
   if(s.a)h+='<p class="addr">'+esc(s.a)+'</p>';
   if(s.bk)h+='<p class="bk"><b>แผนสำรอง</b> '+esc(s.bk)+'</p>';
   var notes=LS.get("notes",{});
@@ -232,15 +230,16 @@ var view=$("#view"),lastR=null;
 function route(){
   destroyMap();
   var r=location.hash.replace(/^#/,"")||"/",m,h="",after=null;
-  if(r==="/"){h=viewHome();if(h==null)return}
+  if(r==="/"){h=viewToday()}
+  else if(r==="/trip")h=viewTrip();
   else if(m=r.match(/^\/d\/(\d+)$/)){var n=+m[1];h=viewDay(n);after=function(){var D=DAYS.filter(function(x){return x.d===n})[0];if(!D)return;initSvgMap(D);var ms=nowMs(),cn=curNext(ms);selectStopQuiet(D,cn)}}
   else if(r==="/book")h=viewBook();
   else if(r==="/tools"){h=viewTools();after=function(){calcPass();offStatus()}}
   else if(r==="/credits")h=viewCredits();
-  else h=viewHome();
+  else h=viewToday();
   var same=lastR===r;lastR=r;
   view.innerHTML=h;view.classList.remove("in");void view.offsetWidth;if(!RM)view.classList.add("in");
-  markTab(r.indexOf("/d/")===0?r:r==="/credits"?"/":r);
+  markTab(r);
   if(!same)window.scrollTo(0,0);
   if(after)after();
   renderNow();
@@ -296,7 +295,7 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){
 buildTabs();applyMode();netChip();
 window.addEventListener("hashchange",route);
 route();
-setInterval(function(){renderNow();var c=$("#cnt");if(c&&phase()==="before"){var fo=Date.parse(FLIGHT_OUT)-nowMs();c.textContent=fo>0?fmtDur(fo):"บินแล้ว"}},30000);
-window.addEventListener("resize",function(){renderNow()});
+setInterval(function(){var c=$("#cnt");if(c&&phase()==="before"){var fo=Date.parse(FLIGHT_OUT)-nowMs();c.textContent=fo>0?fmtDur(fo):"บินแล้ว"}
+  if(phase()==="during"&&(location.hash===""||location.hash==="#/"))route()},60000);
 window.__t27={nowMs:nowMs,phase:phase,curNext:curNext,FLAT:FLAT};
 })();

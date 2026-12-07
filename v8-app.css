@@ -1,0 +1,53 @@
+/* หน้าแอป (app/index.html): วันนี้ · ทริป · เครื่องมือ · รายวัน */
+body,body.trip{--paper:transparent;--ink:#2a2138;--mute:#655b73;--line:rgba(42,33,56,.09);--vermil:#b52c6b;--indigo:#8f1f52;--card:rgba(255,255,255,.72);--amber:#8a5a00}
+h1,h2,.brand,.cnt,.days .n{font-family:"Anuphan",sans-serif!important}
+h1{font-weight:700}h2{font-weight:700}
+.top{background:rgba(251,248,249,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:0}
+.top-r1{padding:10px 16px 4px}
+.brand{font-weight:700}.brand b{letter-spacing:0}
+.chip{border:0;background:#e8f6ee;color:#2f6b4f;font-weight:600}.chip.off{background:#fff3df}
+.tabs{gap:4px;padding:4px 10px 8px}.tabs a{border:0;border-radius:16px}
+.tabs a[aria-current]{background:var(--sa-act);color:#fff}.tabs a[aria-current] i{color:#fff}
+.hero{margin:12px;border-radius:28px;overflow:hidden;box-shadow:var(--sa-float);background:#2a2138}
+.hero{min-height:280px}.hero-ph img{opacity:.8;height:280px;min-height:280px;max-height:none}body.trip .hero-ph img{height:280px}
+.dph{margin:12px;border-radius:28px;overflow:hidden;box-shadow:var(--sa-float)}.dph img{height:200px;min-height:0}
+.dtx{padding:10px 20px 4px}.kick{letter-spacing:.02em;text-transform:none;font-weight:600}
+.money{margin:12px;border:0;border-radius:24px;background:var(--sa-card);box-shadow:var(--sa-sh);padding:18px}
+.money .kick{color:var(--sa-act)}
+.note{margin:0 20px 10px}
+.blk{margin:12px;border:0;border-radius:24px;background:var(--sa-card);box-shadow:var(--sa-sh)}
+.mapw{margin:12px}.map{border-radius:24px}
+.stops{margin:12px;padding:4px 16px;background:var(--sa-card);border-radius:24px;box-shadow:var(--sa-sh)}
+.tm,.mini time{color:var(--sa-act)}
+.days a{border-color:var(--line)}
+.btn{border-radius:999px;border:0;background:var(--sa-act);color:#fff}
+.btn.ghost{background:var(--sa-acc);color:#8f1f52}
+.addr{border:0;background:#fff}.bk{background:var(--sa-acc)}
+.seg{display:none}
+.bd.tent{border-color:var(--line)}
+.bkl .next{background:var(--sa-acc)}
+.big{border-radius:28px;background:#fff}
+.sheet{background:rgba(42,33,56,.88)}
+.dn{background:var(--sa-acc)}
+.ck{border-color:var(--sa-ink)}.bkl input:checked+.ck{background:var(--sa-act);border-color:var(--sa-act)}
+.pd input:checked+span{background:var(--sa-act);border-color:var(--sa-act)}
+.pv.no{background:var(--sa-acc);color:#8f1f52}
+.stop.star .nm b::after{background:var(--sa-act)}
+.rline{stroke:var(--sa-act)}.mc{fill:var(--sa-ink)}.mc.st-book{fill:var(--sa-act)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.td>*{animation:rise .3s var(--sa-ease) backwards}.td>:nth-child(2){animation-delay:40ms}.td>:nth-child(3){animation-delay:80ms}.td>:nth-child(4){animation-delay:120ms}
+/* วันนี้ */
+.td{padding:0 12px;max-width:760px;margin:0 auto}
+.td-hd{padding:20px 8px 4px}.td-hd small{display:block;color:var(--mute);font-size:.82rem}.td-hd h1{font-size:1.6rem;line-height:1.25;margin-top:2px}
+.c{background:var(--sa-card);border-radius:24px;box-shadow:var(--sa-sh);padding:16px 18px;margin:12px 0}
+.c.hot{background:#fff;box-shadow:var(--sa-float)}
+.c .k{font-size:.78rem;font-weight:600;color:var(--sa-act)}.c .k.q{color:var(--mute)}
+.c h2{margin:2px 0 4px;font-size:1.3rem;line-height:1.3}.c h3{margin:2px 0 2px;font-size:1.05rem;font-weight:700}
+.c div.t,.tl .t{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.85rem;color:var(--mute)}
+.c .go-l{margin:10px 0 2px;font-size:.92rem}.c .dd{margin:6px 0 12px;font-size:.88rem;color:var(--mute)}
+.c .row2{display:flex;gap:8px;margin-top:12px}.c .row2 .btn{flex:1;min-height:50px}
+.tl{list-style:none;margin:6px 0 0;padding:0}.tl li{display:grid;grid-template-columns:76px 1fr;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.tl li:last-child{border:0}.tl .t{font-size:.8rem;padding-top:2px}.tl li.done{color:#a69db3}.tl li.cur{font-weight:700}
+.cnt{font-size:1.5rem}
+.tag{font-size:.7rem;font-weight:600;background:var(--sa-act);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.tdnav{display:flex;justify-content:center;padding:6px 0 0}.tdnav a{font-weight:600;color:#8f1f52;padding:12px}
