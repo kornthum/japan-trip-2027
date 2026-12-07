@@ -203,7 +203,10 @@ function calcPass(){
 
 /* ---------- เครดิต ---------- */
 function viewCredits(){
-  return'<section class="blk"><h1>เครดิต</h1><h2>ภาพ</h2><p class="fine">ไอคอน ฉากปกรายวัน และผังสายรถไฟวาดเองด้วย SVG ไม่ใช้ภาพถ่ายจากภายนอก</p><h2>แผนที่และข้อมูล</h2><p class="fine">ผังสายรถไฟเป็นภาพประกอบโดยประมาณ ไม่ใช่มาตราส่วนจริง · ตำแหน่งสถานที่ใช้พิกัดโดยประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่ · ฟอนต์ Anuphan (SIL OFL)</p></section>';
+  var h='<section class="blk"><h1>เครดิต</h1><h2>ภาพถ่าย</h2><p class="fine">ภาพถ่ายจาก Wikimedia Commons ตามสัญญาอนุญาตด้านล่าง ไอคอนและผังสายรถไฟวาดเองด้วย SVG</p><ul class="fine">';
+  var C=window.CREDITS||{};
+  Object.keys(C).forEach(function(k){var c=C[k];h+='<li><a href="'+esc(c.page)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a> · '+esc(c.author)+' · '+esc(c.lic)+'</li>'});
+  return h+'</ul><h2>แผนที่และข้อมูล</h2><p class="fine">ผังสายรถไฟเป็นภาพประกอบโดยประมาณ ไม่ใช่มาตราส่วนจริง · ตำแหน่งสถานที่ใช้พิกัดโดยประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่ · ฟอนต์ Anuphan (SIL OFL)</p></section>';
 }
 
 /* ---------- Router ---------- */
