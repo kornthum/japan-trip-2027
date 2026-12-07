@@ -120,7 +120,7 @@ function viewDay(n){
    '<div class="dtx"><p class="kick">'+D.d+' ก.พ. 2027 · '+esc(D.wd)+'</p><h1>'+esc(D.title)+'</h1><p class="en" lang="en">'+esc(D.en)+'</p></div></section>';
   h+='<section class="money"><p class="kick">ช่วงเวลาสำคัญของวัน</p><h2>'+esc(D.money.n)+'</h2><p class="when">'+esc(D.money.time)+'</p><p class="wx"><b>แผนสำรองถ้าอากาศไม่ดี</b> '+esc(D.money.wx)+'</p></section>';
   if(!isTrip()&&D.note)h+='<p class="note">'+esc(D.note)+'</p>';
-  h+='<section class="mapw"><div class="map" id="map"><svg id="svgmap" class="svgmap" role="img" aria-label="แผนที่เส้นทางของวัน (ภาพวาดออฟไลน์)"></svg><div id="gl" class="gl"></div></div><p class="mapc" id="mapc"></p></section>';
+  h+='<section class="mapw"><div class="map" id="map"><svg id="svgmap" class="svgmap" role="img" aria-label="แผนที่เส้นทางของวัน (ภาพวาดออฟไลน์)"></svg></div><p class="mapc" id="mapc"></p></section>';
   h+='<ol class="stops" id="stops">';
   var lastBlock=null;
   D.stops.forEach(function(s,i){
@@ -174,34 +174,11 @@ function initSvgMap(D,sel){
   svg.onclick=function(e){var g=e.target.closest&&e.target.closest(".mk");if(g)selectStop(g.getAttribute("data-id"),true)};
   MAPST.svg=svg;MAPST.D=D;
 }
-function initGl(D){
-  var box=$("#gl");if(!box||!navigator.onLine)return;
-  loadScript("../vendor/maplibre-gl.js",function(){
-    if(!window.maplibregl||!box.isConnected)return;
-    var css=document.createElement("link");css.rel="stylesheet";css.href="../vendor/maplibre-gl.css";document.head.appendChild(css);
-    var b=bounds(D),map;
-    try{
-      map=new maplibregl.Map({container:box,style:"https://tiles.openfreemap.org/styles/positron",bounds:[[b[1],b[0]],[b[3],b[2]]],fitBoundsOptions:{padding:40,maxZoom:14},attributionControl:{compact:true,customAttribution:""},cooperativeGestures:true});
-    }catch(e){return}
-    var ok=false;
-    map.on("load",function(){
-      ok=true;box.classList.add("on");map.resize();map.fitBounds([[b[1],b[0]],[b[3],b[2]]],{padding:40,maxZoom:14,duration:0});
-      map.addSource("r",{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:D.stops.map(function(s){return[s.ll[1],s.ll[0]]})}}});
-      map.addLayer({id:"rl",type:"line",source:"r",paint:{"line-color":"#c8402a","line-width":3,"line-opacity":.85}});
-      D.stops.forEach(function(s,i){var e=document.createElement("button");e.className="glm st-"+worst(s);e.textContent=i+1;e.setAttribute("aria-label",s.n);e.onclick=function(ev){ev.stopPropagation();selectStop(s.id,true)};new maplibregl.Marker({element:e}).setLngLat([s.ll[1],s.ll[0]]).addTo(map)});
-    });
-    map.on("error",function(){if(!ok)box.classList.remove("on")});
-    setTimeout(function(){if(!ok){box.classList.remove("on")}},8000);
-    curMap=map;MAPST.gl=map;
-  });
-}
-function loadScript(src,cb){if(window.maplibregl)return cb();var s=document.createElement("script");s.src=src;s.onload=cb;s.onerror=function(){};document.head.appendChild(s)}
 function destroyMap(){if(curMap){try{curMap.remove()}catch(e){}curMap=null}MAPST={}}
 function selectStop(id,scroll){
   var D=MAPST.D;if(!D)return;var s=null;D.stops.forEach(function(x){if(x.id===id)s=x});if(!s)return;
   $("#mapc").textContent=(D.stops.indexOf(s)+1)+". "+s.n+" · "+s.t+(s.a?" · "+s.a:"");
   var gs=document.querySelectorAll("#svgmap .mk");for(var i=0;i<gs.length;i++)gs[i].classList.toggle("sel",gs[i].getAttribute("data-id")===id);
-  if(MAPST.gl&&$("#gl").classList.contains("on"))MAPST.gl.easeTo({center:[s.ll[1],s.ll[0]],zoom:Math.max(MAPST.gl.getZoom(),11),duration:RM?0:700});
   if(scroll){var el=$("#s-"+id);if(el){toggleStop(el,true);el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}}
 }
 function toggleStop(li,force){
@@ -246,7 +223,7 @@ function calcPass(){
 function viewCredits(){
   var h='<section class="blk"><h1>เครดิต</h1><h2>ภาพถ่าย</h2><ul class="cr">';
   Object.keys(CREDITS).forEach(function(k){var c=CREDITS[k];h+='<li><a href="'+esc(c.page)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a> โดย '+esc(c.author)+' · '+esc(c.lic)+' (Wikimedia Commons) ปรับโทนสี/ขนาดแล้ว</li>'});
-  h+='</ul><p class="fine">ภาพเป็นตัวอย่างสถานที่ ถ่ายต่างปี/ต่างฤดู ไม่ใช่ภาพของทริปนี้</p><h2>แผนที่</h2><p class="fine">แผนที่หลัก: © OpenFreeMap, OpenMapTiles, ข้อมูล © ผู้ร่วมสร้าง OpenStreetMap (ODbL) · MapLibre GL JS (BSD-3-Clause) · ภูมิประเทศ 3 มิติ: AWS Terrain Tiles (Mapzen, NASA SRTM, GMTED) · GSAP (GreenSock Standard "no charge" license) · แผนที่วาดออฟไลน์จากเส้นชายฝั่ง Natural Earth (สาธารณสมบัติ) · ฟอนต์ Noto (SIL OFL) · ตำแหน่งบนแผนที่เป็นค่าประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่</p></section>';
+  h+='</ul><p class="fine">ภาพเป็นตัวอย่างสถานที่ ถ่ายต่างปี/ต่างฤดู ไม่ใช่ภาพของทริปนี้</p><h2>แผนที่</h2><p class="fine">แผนที่ภาพประกอบวาดเองด้วย SVG · GSAP (GreenSock Standard "no charge" license) · แผนที่วาดออฟไลน์จากเส้นชายฝั่ง Natural Earth (สาธารณสมบัติ) · ฟอนต์ Noto (SIL OFL) · ตำแหน่งบนแผนที่เป็นค่าประมาณ ปุ่มนำทางค้นหาจากชื่อ/ที่อยู่</p></section>';
   return h;
 }
 
@@ -256,7 +233,7 @@ function route(){
   destroyMap();
   var r=location.hash.replace(/^#/,"")||"/",m,h="",after=null;
   if(r==="/"){h=viewHome();if(h==null)return}
-  else if(m=r.match(/^\/d\/(\d+)$/)){var n=+m[1];h=viewDay(n);after=function(){var D=DAYS.filter(function(x){return x.d===n})[0];if(!D)return;initSvgMap(D);initGl(D);var ms=nowMs(),cn=curNext(ms);selectStopQuiet(D,cn)}}
+  else if(m=r.match(/^\/d\/(\d+)$/)){var n=+m[1];h=viewDay(n);after=function(){var D=DAYS.filter(function(x){return x.d===n})[0];if(!D)return;initSvgMap(D);var ms=nowMs(),cn=curNext(ms);selectStopQuiet(D,cn)}}
   else if(r==="/book")h=viewBook();
   else if(r==="/tools"){h=viewTools();after=function(){calcPass();offStatus()}}
   else if(r==="/credits")h=viewCredits();
