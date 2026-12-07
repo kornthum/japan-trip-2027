@@ -1,0 +1,47 @@
+/* v8.1 · แผนที่: สะอาด สดใส เป็นมิตร (ปรับเฉพาะเปลือก ไม่แตะภาพวาด) */
+/* 1) สีสดขึ้น: ลดเม็ดกรอบและโทนสีทับ */
+.mapw::after{opacity:.18}
+/* 2) ลดความรก: ซ่อนป้ายชื่อสายรถไฟ/ชื่อสถานี/ตัวหนังสือโซนจนกว่าจะซูมเข้า */
+#map .mlines g,#map .mlines .stn,#map>text:not(.it){opacity:0;transition:opacity .25s}
+#map.z2 .mlines g,#map.z2 .mlines .stn,#map.z2>text:not(.it){opacity:1}
+#map.z2>text.zt{opacity:.55}
+.mlines path{opacity:.55}
+#map.sel .mlines path{opacity:.25}
+/* 3) กรอบเกาะเป็นการ์ดสีขาว แทนเส้นประดำ */
+.inset{stroke:#fff;stroke-width:4;stroke-dasharray:none}
+.it{font-weight:700;fill:#2a2138;paint-order:stroke;stroke:#fff;stroke-width:3px}
+/* 4) ป้ายชื่อสถานที่: แคปซูลสะอาด อ่านง่าย */
+.lbl rect{fill:#fff;stroke:rgba(42,33,56,.14);stroke-width:1;rx:9px;ry:9px}
+.lbl text{font-size:12.5px;font-weight:600;fill:#2a2138}
+.stp .sl{rx:9px;ry:9px;stroke:rgba(42,33,56,.16);stroke-width:1}
+.dg text.sn{font-weight:600}
+/* 5) เครื่องมือย้ายมาลอยบนแผนที่ แผนที่ขึ้นมาอยู่ใต้ชื่อวันเลย */
+.mapw{position:relative}
+.mapw .zb{position:absolute;right:8px;top:46%;z-index:7;flex-direction:column;gap:6px}
+.mapw .zb button{width:34px;height:34px;font-size:1rem;opacity:.92}
+.mapw .tmw{position:absolute;left:10px;right:64px;bottom:10px;z-index:7;margin:0;padding:6px 14px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;box-shadow:var(--sa-sh)}
+.mapw .tmw label{min-width:7.2em;font-size:.76rem}
+.strip p:not(.quip):not(.hint){display:none}
+.strip{min-height:0;padding:10px 16px}
+.strip h2{font-size:1.1rem}
+.strip .quip{margin:2px 0 0;font-style:normal}
+.title{padding-top:14px}.title h1{font-size:1.55rem}
+.chips{padding-top:8px;padding-bottom:6px}
+.sbt{margin:6px 0 0}
+.sbt button{min-height:40px;padding:0 14px;font-size:.84rem}
+/* v81b calm */
+.mapw::after{display:none}
+#tint{opacity:.35!important}
+#map .mlines,#map text.zt,#map>text{opacity:0!important;transition:opacity .3s}
+#map.z3 .mlines{opacity:.8!important}
+#map .inset{fill:rgba(255,255,255,.35)!important;stroke:none!important}
+#map .it{opacity:.5}
+#map .lm .art{opacity:.32;filter:saturate(.35);transition:opacity .3s}
+#map .lm .lbl{opacity:0}
+#map.sel .lm .art{opacity:.22}
+#map .lm:hover .art{opacity:.9}
+svg.sel .rt:not(.on){opacity:0}
+#map .zone{opacity:.35}
+svg.sel .inset,svg.sel .it{opacity:.35}
+.mapw .zb{top:auto;bottom:70px}
+.mapw .zb button{width:30px;height:30px;font-size:.9rem}

@@ -130,13 +130,13 @@ svg.z2 .lbl text{font-size:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rt{stroke-dashoffset:0}}
 @media (min-width:640px){.mapw,.chips,.strip,.title{max-width:640px;margin-left:auto;margin-right:auto}.mapw{margin:0 auto}}
 </style>
-<link rel="stylesheet" href="v8.css"><link rel="stylesheet" href="v8-home.css">
+<link rel="stylesheet" href="v8.css"><link rel="stylesheet" href="v8-home.css"><link rel="stylesheet" href="v81-map.css">
 </head>
 <body>
 <header class="title"><h1>Japan 2027</h1><small>13–21 ก.พ. 2027<br>แผนที่วาดมือของเรา</small></header>
 <nav class="chips" id="chips" aria-label="เลือกวัน"></nav>
 <section class="strip" id="strip" aria-live="polite"></section>
-<div class="tmw"><label for="tm" id="tl">เวลา 17:00</label><input id="tm" type="range" min="6" max="22" step="0.25" value="17" aria-label="เวลาของวันบนแผนที่"><div class="zb"><button id="zi" aria-label="ซูมเข้า">+</button><button id="zo" aria-label="ซูมออก">−</button><button id="zr" aria-label="กลับมุมมองรวม">⟲</button></div></div>
+<div class="tmw"><label for="tm" id="tl">เวลา 12:00</label><input id="tm" type="range" min="6" max="22" step="0.25" value="12" aria-label="เวลาของวันบนแผนที่"><div class="zb"><button id="zi" aria-label="ซูมเข้า">+</button><button id="zo" aria-label="ซูมออก">−</button><button id="zr" aria-label="กลับมุมมองรวม">⟲</button></div></div>
 <div class="mapw"><div id="tint"></div><div id="cap" role="status"></div><div id="sun" aria-hidden="true"></div><svg id="map" viewBox="0 0 520 730" role="img" aria-label="แผนที่ภาพประกอบเส้นทางทริป 8 วัน แตะสถานที่เพื่อดูรายละเอียด"></svg></div>
 <div class="legend" aria-label="สีสายรถไฟประกอบแผนที่"><span><i style="background:#86c06c"></i>JR ยามาโนเตะ</span><span><i style="background:#f39700"></i>Ginza</span><span><i style="background:#e60012"></i>Marunouchi</span><span><i style="background:#9c5e31"></i>Fukutoshin</span><span><i style="background:#b6007a"></i>Oedo</span><span><i style="background:#00a040"></i>Chiyoda</span><span><i style="background:#a7a79c"></i>Hibiya</span></div>
 <p class="fine">ซูม: ปุ่ม +/− หรือใช้สองนิ้วถ่าง · แผนที่วาดเพื่อความเพลิดเพลิน ไม่ใช่มาตราส่วนจริง ตำแหน่งโดยประมาณ ราคา/เวลาส่วนใหญ่ยังไม่ตรวจสอบ (ดูป้ายในการ์ด) ภาพถ่ายในการ์ดเป็นภาพตัวอย่างจาก Wikimedia Commons · แอนิเมชันด้วย GSAP (GreenSock, Standard "no charge" license)</p>
@@ -224,7 +224,7 @@ function build(){
       var p=P[s.id];if(!p)return;
       for(var u=0;u<used.length;u++)if(Math.abs(used[u][0]-p[0])<6&&Math.abs(used[u][1]-p[1])<6)return;
       used.push(p);n++;
-      var short=s.n.length>17?s.n.slice(0,16)+"…":s.n,wd=Math.min(short.length*6.6+10,170);
+      var short=s.n.length>24?s.n.slice(0,23)+"…":s.n,wd=Math.min(short.length*6.2+12,176);
       var side0=(p[0]>340||(p[1]>=556&&p[0]>=170&&p[0]<260)||(p[1]<160&&p[0]>=100&&p[0]<210))?-1:1,lx=0,ly=-10,found=false;
       var cand=[];[0,21,-21,42,-42,63,-63].forEach(function(dy){[side0,-side0].forEach(function(sd){cand.push([sd,-10+dy])})});
       for(var ci=0;ci<cand.length&&!found;ci++){var sd=cand[ci][0],yy=cand[ci][1],xx=sd<0?-wd-10:10,ax=p[0]+xx,ay=p[1]+yy,bad=ax<4||ax+wd>516;
@@ -281,7 +281,7 @@ $("#map").addEventListener("click",function(e){
 });
 $("#map").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var t=e.target.closest&&e.target.closest(".lm");if(t){e.preventDefault();openCard(t.dataset.s)}}});
 build();chips();
-var svg=$("#map"),vb={cx:260,cy:365,z:1},mv=false,ptr={},p0=null,T={h:17},DG={14:17,15:16.5,16:6.5,17:11,18:15,19:16.75,20:17.25,21:10.5},train=null,tw=null;
+var svg=$("#map"),vb={cx:260,cy:365,z:1},mv=false,ptr={},p0=null,T={h:12},DG={14:17,15:16.5,16:6.5,17:11,18:15,19:16.75,20:17.25,21:10.5},train=null,tw=null;
 gsap.registerPlugin(MotionPathPlugin);
 function applyVB(){var w=520/vb.z,h=730/vb.z,x=Math.max(0,Math.min(520-w,vb.cx-w/2)),y=Math.max(0,Math.min(730-h,vb.cy-h/2));vb.cx=x+w/2;vb.cy=y+h/2;svg.setAttribute("viewBox",x.toFixed(1)+" "+y.toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1));svg.classList.toggle("z2",vb.z>1.5);svg.classList.toggle("z3",vb.z>2.3);svg.style.touchAction=vb.z>1.05?"none":"pan-y"}
 function fly(cx,cy,z){gsap.killTweensOf(vb);if(RM){vb.cx=cx;vb.cy=cy;vb.z=z;applyVB();return}gsap.to(vb,{cx:cx,cy:cy,z:z,duration:1.1,ease:"power3.inOut",onUpdate:applyVB})}
@@ -304,7 +304,7 @@ $("#zr").onclick=function(){fly(260,365,1)};
 var KF=[[6,255,205,160,.32],[8,255,232,200,.10],[12,255,255,255,0],[15,255,240,200,.10],[16.5,255,190,120,.30],[17.5,255,140,90,.40],[18.5,120,100,175,.38],[20,60,70,150,.42],[22,40,50,130,.48]];
 function applyTime(){var h=T.h,a=KF[0],b=KF[KF.length-1];for(var i=0;i<KF.length-1;i++)if(h>=KF[i][0]&&h<=KF[i+1][0]){a=KF[i];b=KF[i+1];break}
   var t=b[0]===a[0]?0:(h-a[0])/(b[0]-a[0]),c=[1,2,3,4].map(function(j){return a[j]+(b[j]-a[j])*t});
-  $("#tint").style.background="rgba("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+","+c[3].toFixed(3)+")";
+  $("#tint").style.background="rgba("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+","+(c[3]*0.65).toFixed(3)+")";
   var night=Math.max(0,Math.min(1,(h-17.5)/1.5));svg.style.setProperty("--night",night);$(".mapw").style.setProperty("--night",night);
   var f=(h-6)/16,sun=$("#sun"),moon=h>=18.5;sun.classList.toggle("moon",moon);
   var ff=moon?(h-18.5)/3.5:(h-6)/12.5,W=$(".mapw").clientWidth-30;sun.style.transform="translate("+(10+Math.max(0,Math.min(1,ff))*W)+"px,"+(14+Math.pow(2*Math.max(0,Math.min(1,ff))-1,2)*34)+"px)";
@@ -339,12 +339,12 @@ applyVB();applyTime();
 /* เปิดเรื่อง: ไล่วาดสาย 14→21 ทีละวัน */
 var rts=[].slice.call(document.querySelectorAll(".rt"));
 rts.forEach(function(r,i){if(RM){r.classList.add("drawn");return}setTimeout(function(){r.classList.add("drawn")},300+i*380)});
-setDay(null);if(!RM){T.h=6;applyTime();toHour(17)}
+setDay(null);if(!RM){T.h=6;applyTime();toHour(12)}
 /* ตัวป้องกันเครื่องช้า: ถ้า fps ต่ำ ปิดแอนิเมชันตกแต่ง */
 if(!RM)setTimeout(function(){var n=0,t0=performance.now();(function f(){n++;if(performance.now()-t0<3000)requestAnimationFrame(f);else if(n/3<24)document.documentElement.classList.add("calm")})()},2500);
 window.__home={setDay:setDay,openCard:openCard,STOPS:STOPS,COL:COL,ART:ART,FUJI:FUJI,GALAMT:GALAMT,PAGODA:PAGODA,DG:DG,T:T,RM:RM,QUIP:QUIP,short:short};
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(function(){})</script>
-</body>
+<script src="v81-map.js"></script></body>
 </html>
