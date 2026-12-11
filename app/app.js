@@ -38,7 +38,7 @@ function buildTabs(){
 function markTab(r){
   var onDay=r.indexOf("/d/")===0;$("#tabs").hidden=!onDay;
   var a=$("#tabs").querySelectorAll("a");for(var i=0;i<a.length;i++){var on=a[i].getAttribute("data-r")===r;if(on){a[i].setAttribute("aria-current","page");try{a[i].scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else a[i].removeAttribute("aria-current")}
-  var t=(r==="/tools"||r==="/talk")?"tools":(r==="/trip"||onDay||r==="/book"||r==="/credits")?"trip":"today";
+  var t=r.indexOf("/mem")===0?"mem":(r==="/tools"||r==="/talk")?"tools":(r==="/trip"||onDay||r==="/book"||r==="/credits")?"trip":"today";
   var d=document.querySelectorAll("#dock a");for(var k=0;k<d.length;k++){if(d[k].getAttribute("data-t")===t)d[k].setAttribute("aria-current","page");else d[k].removeAttribute("aria-current")}
 }
 
@@ -142,7 +142,7 @@ function stopDetail(s){
   if(s.bk)h+='<p class="bk"><b>แผนสำรอง</b> '+esc(s.bk)+'</p>';
   var notes=LS.get("notes",{});
   h+='<div class="act"><a class="btn" target="_blank" rel="noopener" href="'+esc(navUrl(s))+'">นำทาง</a><button class="btn ghost" data-copy="'+esc(s.a||s.q||s.n)+'">คัดลอก'+(s.a?'ที่อยู่':'ชื่อสถานที่')+'</button><button class="btn ghost" data-map="'+s.id+'">ดูบนแผนที่</button></div>';
-  h+='<label class="nt"><span>โน้ตของเรา (เก็บในเครื่องนี้)</span><textarea data-note="'+s.id+'" rows="2" placeholder="เช่น เปลี่ยนเวลา ร้านที่เลือก">'+esc(notes[s.id]||"")+'</textarea></label>';
+  h+='<label class="nt"><span>'+(window.G27&&G27.token()?'โน้ตของเรา (แชร์กันสองคน)':'โน้ตของเรา (เก็บในเครื่องนี้ · เข้าแท็บความทรงจำเพื่อแชร์กัน)')+'</span><textarea data-note="'+s.id+'" rows="2" placeholder="เช่น เปลี่ยนเวลา ร้านที่เลือก">'+esc(notes[s.id]||"")+'</textarea></label>';
   return h;
 }
 
@@ -171,7 +171,7 @@ function toggleStop(li,force){
 /* ---------- จอง ---------- */
 function viewBook(){
   var done=LS.get("bk",{}),ms=nowMs(),n=0;BOOKINGS.forEach(function(b){if(done[b.id])n++});
-  var h='<section class="blk"><h1>รายการจอง</h1><p class="lede">เวลาเป็นเวลาไทย · ติ๊กเองได้ จำไว้ในเครื่องนี้เท่านั้น <b id="bc">'+n+'/'+BOOKINGS.length+'</b></p><p class="fine">แอปนี้ไม่ได้จองหรือจ่ายเงินให้ ต้องไปทำเองที่เว็บไซต์ทางการ</p><ul class="bkl">';
+  var h='<section class="blk"><h1>รายการจอง</h1><p class="lede">เวลาเป็นเวลาไทย · ติ๊กเองได้ '+(window.G27&&G27.token()?'แชร์กันสองคน':'จำไว้ในเครื่องนี้ (เข้าแท็บความทรงจำเพื่อแชร์กัน)')+' <b id="bc">'+n+'/'+BOOKINGS.length+'</b></p><p class="fine">แอปนี้ไม่ได้จองหรือจ่ายเงินให้ ต้องไปทำเองที่เว็บไซต์ทางการ</p><ul class="bkl">';
   var nextId=null;BOOKINGS.forEach(function(b){if(!nextId&&!done[b.id]&&Date.parse(b.at)>ms-86400e3*3)nextId=b.id});
   BOOKINGS.forEach(function(b){
     var late=!done[b.id]&&Date.parse(b.at)<ms-86400e3*3;
@@ -220,6 +220,7 @@ function route(){
   else if(r==="/book")h=viewBook();
   else if(r==="/tools"||r==="/talk"){h=viewTools();after=function(){calcPass();offStatus()}}
   else if(r==="/credits")h=viewCredits();
+  else if(r.indexOf("/mem")===0&&window.G27){h=G27.html(r);after=function(){G27.after(r)}}
   else h=viewToday();
   var same=lastR===r;lastR=r;
   view.innerHTML=h;view.classList.remove("in");void view.offsetWidth;if(!RM)view.classList.add("in");
@@ -241,9 +242,9 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("change",function(e){
   var t=e.target;
-  if(t.hasAttribute("data-bk")){var d=LS.get("bk",{});d[t.getAttribute("data-bk")]=t.checked;LS.set("bk",d);var li=t.closest("li");li.classList.toggle("done",t.checked);if(!RM&&t.checked){li.classList.add("pop");setTimeout(function(){li.classList.remove("pop")},500)}var n=0;BOOKINGS.forEach(function(b){if(d[b.id])n++});$("#bc").textContent=n+"/"+BOOKINGS.length;renderNow()}
+  if(t.hasAttribute("data-bk")){var d=LS.get("bk",{});d[t.getAttribute("data-bk")]=t.checked;LS.set("bk",d);if(window.G27)G27.kvSet("bk",t.getAttribute("data-bk"),t.checked);var li=t.closest("li");li.classList.toggle("done",t.checked);if(!RM&&t.checked){li.classList.add("pop");setTimeout(function(){li.classList.remove("pop")},500)}var n=0;BOOKINGS.forEach(function(b){if(d[b.id])n++});$("#bc").textContent=n+"/"+BOOKINGS.length;renderNow()}
   if(t.hasAttribute("data-pd")){var v=+t.getAttribute("data-pd");var i=passSel.indexOf(v);if(t.checked&&i<0)passSel.push(v);if(!t.checked&&i>=0)passSel.splice(i,1);LS.set("pass",passSel);calcPass()}
-  if(t.hasAttribute("data-note")){var nn=LS.get("notes",{});nn[t.getAttribute("data-note")]=t.value;LS.set("notes",nn)}
+  if(t.hasAttribute("data-note")){var nn=LS.get("notes",{});nn[t.getAttribute("data-note")]=t.value;LS.set("notes",nn);if(window.G27)G27.kvSet("notes",t.getAttribute("data-note"),t.value.slice(0,1000))}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCard()});
 function copyText(txt,btn){
