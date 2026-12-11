@@ -132,6 +132,7 @@ function viewDay(n){
      '<div class="det" id="x-'+s.id+'"'+(open?"":" hidden")+'>'+stopDetail(s)+'</div></li>';
   });
   h+='</ol>';
+  if(window.PINS)h+=PINS.section(D);
   var prev=n>14?n-1:null,next=n<21?n+1:null;
   h+='<nav class="pn">'+(prev?'<a href="#/d/'+prev+'">← '+prev+' ก.พ.</a>':'<span></span>')+(next?'<a href="#/d/'+next+'">'+next+' ก.พ. →</a>':'<a href="#/book">รายการจอง →</a>')+'</nav>';
   return h;
@@ -183,7 +184,7 @@ function viewBook(){
 /* ---------- เครื่องมือ ---------- */
 var passSel=LS.get("pass",[15,16,17]);
 function viewTools(){
-  var h='<section class="blk"><h1>เครื่องมือหน้างาน</h1></section><section class="blk"><a class="tk-entry" href="#/talk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>แปลภาษา ไทย ⇄ ญี่ปุ่น</b><small>พูดหรือพิมพ์ แล้ววางมือถือระหว่างเรากับคนญี่ปุ่น ฝั่งบนกลับหัวให้เขาอ่านและพูดตอบ</small></span></a><p class="fine">ต้องมีเน็ต เสียงส่งให้ Apple แปลงเป็นข้อความ และข้อความส่งไป Amazon แปล ไม่ได้เก็บไว้ คำแปลจากเครื่อง อาจไม่สุภาพหรือไม่ตรง 100% เรื่องสำคัญ (แพ้อาหาร ยา) ใช้การ์ดด้านล่างคู่ด้วย</p></section><section class="blk"><h2>แสดงให้พนักงานดู</h2><p class="fine">แตะการ์ดเพื่อขยายเต็มจอ ประโยคภาษาญี่ปุ่นยังไม่ได้ให้เจ้าของภาษาตรวจ '+badge("unv")+'</p><ul class="cards">';
+  var h='<section class="blk"><h1>เครื่องมือหน้างาน</h1></section>'+(window.PINS?PINS.tools():'')+'<section class="blk"><a class="tk-entry" href="#/talk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>แปลภาษา ไทย ⇄ ญี่ปุ่น</b><small>พูดหรือพิมพ์ แล้ววางมือถือระหว่างเรากับคนญี่ปุ่น ฝั่งบนกลับหัวให้เขาอ่านและพูดตอบ</small></span></a><p class="fine">ต้องมีเน็ต เสียงส่งให้ Apple แปลงเป็นข้อความ และข้อความส่งไป Amazon แปล ไม่ได้เก็บไว้ คำแปลจากเครื่อง อาจไม่สุภาพหรือไม่ตรง 100% เรื่องสำคัญ (แพ้อาหาร ยา) ใช้การ์ดด้านล่างคู่ด้วย</p></section><section class="blk"><h2>แสดงให้พนักงานดู</h2><p class="fine">แตะการ์ดเพื่อขยายเต็มจอ ประโยคภาษาญี่ปุ่นยังไม่ได้ให้เจ้าของภาษาตรวจ '+badge("unv")+'</p><ul class="cards">';
   CARDS.forEach(function(c,i){h+='<li><button data-card="'+i+'"><span class="th">'+esc(c.th)+'</span><span class="jp" lang="ja">'+esc(c.jp)+'</span></button></li>'});
   h+='</ul></section><section class="blk" id="pass"><h2>JR TOKYO Wide Pass คุ้มไหม</h2><p class="fine">ราคาบัตร ¥16,000 ยืนยันแล้ว ราคาตั๋วแยกเป็นค่าประมาณ '+badge("unv")+' เลือกได้ 3 วันติดกัน</p><div class="pd" role="group" aria-label="เลือกวันที่ใช้บัตร">';
   DAYS.forEach(function(D){h+='<label><input type="checkbox" data-pd="'+D.d+'"'+(passSel.indexOf(D.d)>=0?" checked":"")+'><span>'+D.d+'<small>'+D.wd.slice(0,3)+'</small></span></label>'});
